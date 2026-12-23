@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Quản lý Môi trường - Học vẹt Pro (154 Câu + 15 Tự luận)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    .dark ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in { animation: fadeIn 0.22s ease-out forwards; }
+    .toggle-checkbox:checked + .toggle-label { background-color: #10b981; }
+    .toggle-checkbox:checked + .toggle-label .toggle-dot { transform: translateX(1.15rem); }
+    button { touch-action: manipulation; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans min-h-screen flex flex-col transition-colors duration-200 selection:bg-emerald-500/30">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800/80 bg-white/90 dark:bg-[#0b1120]/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="app.switchMode('cram')">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/20 text-white font-extrabold text-sm">MT</div>
+        <div class="leading-tight">
+          <h1 class="font-bold text-sm sm:text-base tracking-tight">Học Vẹt <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">QLMT Pro</span></h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">154 câu trắc nghiệm • 15 câu mở PDF</p>
+        </div>
+      </div>
+
+      <!-- Mode Tabs (Desktop) -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800">
+        <button data-mode="cram" onclick="app.switchMode('cram')" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all">Học vẹt</button>
+        <button data-mode="exam" onclick="app.switchMode('exam')" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all">Thi thử</button>
+        <button data-mode="flashcard" onclick="app.switchMode('flashcard')" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all">Flashcard 3D</button>
+        <button data-mode="cheatsheet" onclick="app.switchMode('cheatsheet')" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all">Bảng học thuộc</button>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-1.5">
+        <button onclick="app.toggleShortcutsModal()" title="Phím tắt" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60 transition hidden sm:flex items-center gap-1 text-xs font-medium">
+          <span>⌨️</span><span class="hidden lg:inline">Phím tắt</span>
+        </button>
+        <button onclick="app.toggleTheme()" title="Sáng/Tối" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-amber-300 border border-slate-200 dark:border-slate-700/60 transition">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+        <button onclick="app.openResetModal()" title="Reset tiến độ" class="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 border border-rose-500/20 transition text-xs font-semibold flex items-center gap-1">
+          <span>↺</span><span class="hidden sm:inline">Reset</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Tabs -->
+    <div class="md:hidden flex items-center gap-1 px-3 pb-2 overflow-x-auto no-scrollbar">
+      <button data-mode="cram" onclick="app.switchMode('cram')" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Học vẹt</button>
+      <button data-mode="exam" onclick="app.switchMode('exam')" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Thi thử</button>
+      <button data-mode="flashcard" onclick="app.switchMode('flashcard')" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Flashcard</button>
+      <button data-mode="cheatsheet" onclick="app.switchMode('cheatsheet')" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Bảng tra</button>
+    </div>
+  </header>
+
+  <!-- TOP DASHBOARD & DECK SELECTOR -->
+  <section class="max-w-6xl w-full mx-auto px-3 sm:px-6 pt-4 space-y-3">
+    <!-- Compact Stats Bar -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-3.5 py-2.5 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Đã thuộc</p>
+          <p class="text-lg font-extrabold text-emerald-500"><span id="statMastered">0</span><span class="text-xs font-medium text-slate-400"> / <span id="statTotal">154</span></span></p>
+        </div>
+        <div class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center font-bold text-xs" id="statMasteredPct">0%</div>
+      </div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-3.5 py-2.5 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Cần ôn lại (Sai)</p>
+          <p class="text-lg font-extrabold text-rose-400" id="statWrong">0</p>
+        </div>
+        <span class="text-lg">🔥</span>
+      </div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-3.5 py-2.5 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Độ chính xác</p>
+          <p class="text-lg font-extrabold text-cyan-400" id="statAccuracy">—</p>
+        </div>
+        <span class="text-lg">🎯</span>
+      </div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-3.5 py-2.5 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Chuỗi đúng (Streak)</p>
+          <p class="text-lg font-extrabold text-amber-400" id="statStreak">0</p>
+        </div>
+        <span class="text-lg">⚡</span>
+      </div>
+    </div>
+
+    <!-- Deck Pills -->
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="deckPills"></div>
+
+    <!-- Quick Filter Switches -->
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+      <label class="flex items-center gap-2 cursor-pointer">
+        <input type="checkbox" id="optShuffleQ" class="sr-only toggle-checkbox" onchange="app.saveToggles()" />
+        <div class="toggle-label w-9 h-5 bg-slate-300 dark:bg-slate-700 rounded-full p-0.5 transition-colors"><div class="toggle-dot w-4 h-4 bg-white rounded-full shadow transition-transform"></div></div>
+        <span class="font-medium">Đảo thứ tự câu</span>
+      </label>
+      <label class="flex items-center gap-2 cursor-pointer">
+        <input type="checkbox" id="optShuffleOpts" class="sr-only toggle-checkbox" onchange="app.saveToggles()" />
+        <div class="toggle-label w-9 h-5 bg-slate-300 dark:bg-slate-700 rounded-full p-0.5 transition-colors"><div class="toggle-dot w-4 h-4 bg-white rounded-full shadow transition-transform"></div></div>
+        <span class="font-medium">Đảo đáp án (ghim ý tổng)</span>
+      </label>
+      <label class="flex items-center gap-2 cursor-pointer">
+        <input type="checkbox" id="optWrongOnly" class="sr-only toggle-checkbox" onchange="app.saveToggles()" />
+        <div class="toggle-label w-9 h-5 bg-slate-300 dark:bg-slate-700 rounded-full p-0.5 transition-colors"><div class="toggle-dot w-4 h-4 bg-white rounded-full shadow transition-transform"></div></div>
+        <span class="font-medium text-rose-500 dark:text-rose-400">Chỉ ôn câu sai / yếu</span>
+      </label>
+      <label class="flex items-center gap-2 cursor-pointer">
+        <input type="checkbox" id="optHideGen" class="sr-only toggle-checkbox" onchange="app.saveToggles()" />
+        <div class="toggle-label w-9 h-5 bg-slate-300 dark:bg-slate-700 rounded-full p-0.5 transition-colors"><div class="toggle-dot w-4 h-4 bg-white rounded-full shadow transition-transform"></div></div>
+        <span class="font-medium">Tự bỏ câu có nhiễu tự tạo</span>
+      </label>
+      <label class="flex items-center gap-2 cursor-pointer">
+        <input type="checkbox" id="optAutoTTS" class="sr-only toggle-checkbox" onchange="app.saveToggles()" />
+        <div class="toggle-label w-9 h-5 bg-slate-300 dark:bg-slate-700 rounded-full p-0.5 transition-colors"><div class="toggle-dot w-4 h-4 bg-white rounded-full shadow transition-transform"></div></div>
+        <span class="font-medium text-cyan-500">Tự đọc TTS</span>
+      </label>
+    </div>
+  </section>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4">
+
+    <!-- ==================== 1. HỌC VẸT (CRAM) ==================== -->
+    <section id="view-cram" class="max-w-3xl mx-auto space-y-4 animate-fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-slate-600 dark:text-slate-300">Câu <span id="cramProgress">1 / 154</span></span>
+          <span class="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-400 font-semibold" id="cramRetryBadge">Chờ lặp lại: 0</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="optMasteryReq" onchange="app.saveToggles()" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold">
+            <option value="1">Thuộc sau 1 lần đúng</option>
+            <option value="2">Thuộc sau 2 lần đúng liên tiếp</option>
+          </select>
+          <button onclick="app.initCram()" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 font-semibold">Trộn lại</button>
+        </div>
+      </div>
+
+      <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+        <div id="cramBar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-300" style="width: 1%"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="cramCard" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-md space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div id="cramBadges" class="flex flex-wrap items-center gap-1.5"></div>
+          <button onclick="app.speakCram()" title="Đọc câu hỏi & đáp án (R)" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-500 border border-cyan-500/25 text-xs font-bold flex items-center gap-1 transition">
+            🔊 <span class="hidden sm:inline">Đọc TTS</span>
+          </button>
+        </div>
+
+        <h2 id="cramQuestion" class="text-base sm:text-xl font-bold leading-relaxed"></h2>
+        <div id="cramOptions" class="space-y-2.5"></div>
+
+        <div id="cramExplainBox" class="hidden rounded-xl p-3.5 bg-cyan-500/10 border border-cyan-500/30 text-sm leading-relaxed">
+          <p class="text-[11px] font-bold uppercase tracking-wide text-cyan-600 dark:text-cyan-300 mb-1">Giải thích / Ghi chú</p>
+          <p id="cramExplainText" class="text-slate-700 dark:text-slate-200"></p>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+          <button onclick="app.cramPrev()" id="cramPrevBtn" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold disabled:opacity-40">← Trước</button>
+          <button onclick="app.skipCram()" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-amber-400">Bỏ qua (S)</button>
+          <button onclick="app.cramNext()" id="cramNextBtn" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs sm:text-sm font-bold shadow-lg shadow-emerald-500/20">Tiếp →</button>
+        </div>
+      </div>
+
+      <!-- Empty / Complete -->
+      <div id="cramDone" class="hidden bg-white dark:bg-slate-900 border border-emerald-500/40 rounded-2xl p-6 text-center space-y-3">
+        <div class="text-4xl">🎉</div>
+        <h3 class="text-xl font-extrabold" id="cramDoneTitle">Hoàn thành phiên Học Vẹt!</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-300" id="cramDoneDesc"></p>
+        <div class="flex flex-wrap justify-center gap-2 pt-2">
+          <button onclick="app.initCram()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-sm font-bold">Học lại từ đầu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. THI THỬ BẤM GIỜ (EXAM) ==================== -->
+    <section id="view-exam" class="hidden animate-fade-in space-y-4">
+      <div id="examSetup" class="max-w-lg mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-md space-y-4">
+        <div>
+          <h2 class="text-xl font-extrabold">Thi thử bấm giờ</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Chấm điểm thang 100 • Lưu điểm cao nhất: <b id="examBestScore" class="text-cyan-400">—</b></p>
+        </div>
+        <div class="space-y-3">
+          <div>
+            <label class="text-xs font-semibold text-slate-500 dark:text-slate-400">Số lượng câu hỏi</label>
+            <div class="grid grid-cols-4 gap-2 mt-1.5">
+              <button onclick="app.setExamCount(20)" data-ec="20" class="ec-btn py-2 rounded-xl border text-xs font-bold">20 câu</button>
+              <button onclick="app.setExamCount(40)" data-ec="40" class="ec-btn py-2 rounded-xl border text-xs font-bold">40 câu</button>
+              <button onclick="app.setExamCount(50)" data-ec="50" class="ec-btn py-2 rounded-xl border text-xs font-bold">50 câu</button>
+              <button onclick="app.setExamCount(999)" data-ec="999" class="ec-btn py-2 rounded-xl border text-xs font-bold">Tất cả</button>
+            </div>
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-500 dark:text-slate-400">Thời gian làm bài (phút)</label>
+            <input type="number" id="examMinutesInput" min="1" max="180" value="20" class="mt-1.5 w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold" />
+          </div>
+        </div>
+        <button onclick="app.startExam()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-white font-bold text-sm shadow-lg">Bắt đầu làm bài</button>
+      </div>
+
+      <div id="examActive" class="hidden grid grid-cols-1 lg:grid-cols-4 gap-4">
+        <div class="lg:col-span-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-md space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+            <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-500 font-bold text-xs">Câu <span id="examCur">1</span> / <span id="examTot">20</span></span>
+            <span class="font-mono font-bold text-sm text-amber-400 bg-amber-500/10 px-3 py-1 rounded-lg border border-amber-500/20">⏱ <span id="examTimer">20:00</span></span>
+          </div>
+          <h3 id="examQ" class="text-base sm:text-lg font-bold leading-relaxed"></h3>
+          <div id="examOpts" class="space-y-2.5"></div>
+          <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-between">
+            <button onclick="app.examPrev()" id="examPrevBtn" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-semibold disabled:opacity-40">← Trước</button>
+            <button onclick="app.examNext()" id="examNextBtn" class="px-4 py-2 rounded-xl bg-cyan-500 text-white text-xs sm:text-sm font-bold disabled:opacity-40">Tiếp →</button>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-md h-fit space-y-3">
+          <div class="flex justify-between text-xs"><span class="font-bold">Phiếu trả lời</span><span class="text-slate-400" id="examAnsCount">0/20</span></div>
+          <div id="examGrid" class="grid grid-cols-5 gap-1.5 max-h-64 overflow-y-auto pr-1"></div>
+          <button onclick="app.openSubmitModal()" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-sm">Nộp bài</button>
+        </div>
+      </div>
+
+      <div id="examResult" class="hidden space-y-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 text-center space-y-3">
+          <p class="text-xs uppercase tracking-widest text-slate-400 font-semibold">Điểm thi thử (Thang 100)</p>
+          <p class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400" id="examScore">0</p>
+          <p class="text-sm text-slate-500 dark:text-slate-300" id="examSummary"></p>
+          <div class="flex flex-wrap justify-center gap-2 pt-2">
+            <button onclick="app.drillExamWrong()" id="btnDrillExamWrong" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-bold">Ôn ngay các câu sai</button>
+            <button onclick="app.resetExam()" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-white text-xs font-bold">Thi đề mới</button>
+          </div>
+        </div>
+        <div id="examReview" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. FLASHCARD 3D ==================== -->
+    <section id="view-flashcard" class="hidden max-w-2xl mx-auto space-y-4 animate-fade-in">
+      <div class="flex items-center justify-between text-xs px-1">
+        <span class="font-semibold text-slate-500 dark:text-slate-400">Thẻ <b id="fcPos" class="text-slate-900 dark:text-white">1 / 154</b></span>
+        <label class="flex items-center gap-1.5 cursor-pointer font-medium">
+          <input type="checkbox" id="fcPreviewOpts" onchange="app.renderFlashcard()" class="accent-emerald-500" />
+          <span>Hiện lựa chọn mặt trước</span>
+        </label>
+      </div>
+
+      <div class="perspective-1000 w-full">
+        <div id="fcInner" onclick="app.flipFC()" class="transform-style-3d relative w-full min-h-[300px] sm:min-h-[330px] cursor-pointer">
+          <!-- Front -->
+          <div class="backface-hidden absolute inset-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl flex flex-col justify-between overflow-y-auto">
+            <div class="flex items-center justify-between gap-2">
+              <div id="fcBadges" class="flex flex-wrap gap-1"></div>
+              <span class="text-[11px] text-slate-400 shrink-0">Space để lật</span>
+            </div>
+            <div class="my-3 space-y-2">
+              <h3 id="fcQ" class="text-base sm:text-xl font-bold leading-relaxed text-center"></h3>
+              <ul id="fcOptsPreview" class="hidden text-xs text-slate-500 dark:text-slate-400 space-y-1 max-w-md mx-auto pt-2 border-t border-slate-200 dark:border-slate-800"></ul>
+            </div>
+            <div class="text-center text-[11px] text-slate-400">Bấm vào thẻ để xem đáp án</div>
+          </div>
+          <!-- Back -->
+          <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-emerald-950 to-slate-900 text-white border border-emerald-500/40 rounded-3xl p-6 shadow-xl flex flex-col justify-between overflow-y-auto">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold">Đáp án đúng</span>
+              <span id="fcBackTags" class="text-[11px] text-slate-300"></span>
+            </div>
+            <div class="my-3 text-center space-y-2.5">
+              <p id="fcAns" class="text-lg sm:text-xl font-extrabold text-emerald-300 leading-snug"></p>
+              <p id="fcExp" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+            </div>
+            <div class="text-center text-[11px] text-slate-400">Phím ← Học lại | → Đã thuộc</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="app.rateFC(false)" class="py-3.5 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 dark:text-rose-400 border border-rose-500/30 font-bold text-sm">← Học lại</button>
+        <button onclick="app.rateFC(true)" class="py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-sm shadow-lg">Đã thuộc →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 4. BẢNG HỌC THUỘC NHANH (CHEAT SHEET) ==================== -->
+    <section id="view-cheatsheet" class="hidden space-y-4 animate-fade-in">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input type="text" id="csSearch" oninput="app.renderCS()" placeholder="Tìm từ khóa (VD: QCVN, Thuế, Kyoto, ISO 14000, VEPF...)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <select id="csFilter" onchange="app.renderCS()" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold">
+            <option value="all">Tất cả (154 câu + 15 câu mở)</option>
+            <option value="1">Bộ 1: Tổng hợp (42 câu)</option>
+            <option value="2">Bộ 2: Đề 1 - Pháp luật (20 câu)</option>
+            <option value="3">Bộ 3: Nông nghiệp & Làng nghề (20 câu)</option>
+            <option value="4">Bộ 4: Đề 2 - Công cụ KT & QCVN (20 câu)</option>
+            <option value="5">Bộ 5: PDF Photo Mạnh Hào (52 câu)</option>
+            <option value="open">Chỉ 15 câu mở chưa kèm đáp án</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-slate-500 dark:text-slate-400" id="csCount">Hiển thị 154 câu</span>
+          <button onclick="app.toggleMaskCS()" id="btnMaskCS" class="px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-500 border border-cyan-500/30 font-bold">Che đáp án</button>
+        </div>
+      </div>
+
+      <div id="csQuizList" class="space-y-2.5"></div>
+
+      <!-- 15 Open Prompts Panel -->
+      <div id="csOpenPanel" class="bg-amber-500/5 border border-amber-500/30 rounded-2xl p-4 sm:p-5 space-y-3">
+        <div>
+          <h3 class="font-extrabold text-base text-amber-500 flex items-center gap-2">📝 15 câu ôn tập tự luận / chưa kèm đáp án từ PDF (Photo Mạnh Hào)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Các câu hỏi mở ghi trực tiếp trong `Scribd_2.pdf` kèm gợi ý liên kết tới câu tương ứng trong Bộ 1–4.</p>
+        </div>
+        <div id="csOpenList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER KEYBOARD LEGEND -->
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 py-3 px-4 text-center text-[11px] text-slate-500 dark:text-slate-400">
+    Phím tắt: <b class="text-slate-700 dark:text-slate-200">1–5 / A–E</b> chọn đáp án • <b class="text-slate-700 dark:text-slate-200">Enter / Space</b> câu tiếp / lật thẻ • <b class="text-slate-700 dark:text-slate-200">← / →</b> chuyển thẻ • <b class="text-slate-700 dark:text-slate-200">S</b> trộn/bỏ qua • <b class="text-slate-700 dark:text-slate-200">R</b> đọc TTS tiếng Việt
+  </footer>
+
+  <!-- MODALS -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 max-w-sm w-full space-y-4 shadow-2xl">
+      <h3 class="text-lg font-bold text-rose-500">Reset toàn bộ tiến độ?</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-300">Mọi dữ liệu đã thuộc, số lần sai và điểm thi thử cao nhất sẽ bị xóa.</p>
+      <div class="flex justify-end gap-2">
+        <button onclick="document.getElementById('resetModal').classList.add('hidden')" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold">Hủy</button>
+        <button onclick="app.confirmReset()" class="px-4 py-2 rounded-xl bg-rose-500 text-white text-sm font-bold">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="submitModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 max-w-sm w-full space-y-4 shadow-2xl">
+      <h3 class="text-lg font-bold">Nộp bài thi?</h3>
+      <p id="submitModalText" class="text-sm text-slate-500 dark:text-slate-300"></p>
+      <div class="flex justify-end gap-2">
+        <button onclick="document.getElementById('submitModal').classList.add('hidden')" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold">Làm tiếp</button>
+        <button onclick="app.submitExam()" class="px-4 py-2 rounded-xl bg-emerald-500 text-white text-sm font-bold">Nộp bài</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="shortcutsModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="app.toggleShortcutsModal()">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 max-w-sm w-full space-y-3 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center"><h3 class="text-lg font-bold">Phím tắt</h3><button onclick="app.toggleShortcutsModal()" class="text-xl leading-none">&times;</button></div>
+      <div class="text-sm space-y-2">
+        <div class="flex justify-between"><span>Chọn đáp án A–E</span><span class="font-mono font-bold text-emerald-400">1–5 / A–E</span></div>
+        <div class="flex justify-between"><span>Tiếp theo / Lật thẻ</span><span class="font-mono font-bold text-emerald-400">Enter / Space</span></div>
+        <div class="flex justify-between"><span>Trộn / Bỏ qua câu</span><span class="font-mono font-bold text-amber-400">S</span></div>
+        <div class="flex justify-between"><span>Đọc TTS (vi-VN)</span><span class="font-mono font-bold text-cyan-400">R</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script>
+    // =========================================================================
+    // DỮ LIỆU ĐẦY ĐỦ: 154 CÂU TRẮC NGHIỆM + 15 CÂU HỎI MỞ PDF
+    // =========================================================================
+    const SETS = [
+      { id: 'all', name: 'Tất cả (154 câu)', badge: '' },
+      { id: '1', name: 'Bộ 1: Tổng hợp (42 câu)', badge: 'Nhiễu tự tạo' },
+      { id: '2', name: 'Bộ 2: Đề 1 - Pháp luật & Bộ máy (20 câu)', badge: '' },
+      { id: '3', name: 'Bộ 3: Nông nghiệp & Làng nghề (20 câu)', badge: '' },
+      { id: '4', name: 'Bộ 4: Đề 2 - Công cụ KT & QCVN (20 câu)', badge: '' },
+      { id: '5', name: 'Bộ 5: PDF Photo Mạnh Hào (52 câu)', badge: 'Mới' }
+    ];
+
+    const SET_SHORT = { 1: 'Bộ 1', 2: 'Bộ 2', 3: 'Bộ 3', 4: 'Bộ 4', 5: 'Bộ 5' };
+
+    const OPEN_PROMPTS = [
+      { num: 'Câu 22', text: 'Có những loại lệ phí MT nào?', hint: '' },
+      { num: 'Câu 40', text: 'Nguyên tắc PPP có ý nghĩa như thế nào?', hint: 'Gợi ý: xem lại Bộ 1 Câu 29 — Người gây ô nhiễm phải trả tiền' },
+      { num: 'Câu 42', text: 'Đối tượng của thuế môi trường?', hint: 'Gợi ý: xem lại Bộ 1 Câu 32 & Bộ 4 Câu 10' },
+      { num: 'Câu 53b', text: 'Khủng hoảng môi trường là gì?', hint: '' },
+      { num: 'Câu 54a', text: 'Bảo vệ môi trường có mấy mục tiêu?', hint: '' },
+      { num: 'Câu 56', text: 'Công cụ nào dần dần không nên áp dụng đối với làng nghề?', hint: '' },
+      { num: 'Câu 57', text: 'Nhãn xanh là nhãn của quốc gia nào? (Học hết các nhãn sinh thái các nước trong bài giảng)', hint: '' },
+      { num: 'Câu 58', text: 'Đối tượng nào không phải lập kế hoạch BVMT?', hint: '' },
+      { num: 'Câu 59', text: 'Khái niệm tiêu chuẩn môi trường?', hint: '' },
+      { num: 'Câu 60', text: 'Công cụ kinh tế nào chỉ đề cập đến việc BVMT?', hint: '' },
+      { num: 'Câu 61', text: 'Cota ô nhiễm (nội dung)?', hint: 'Gợi ý: xem lại Bộ 1 Câu 33 & Bộ 4 Câu 19' },
+      { num: 'Câu 62', text: 'Đối với khu đô thị thì vấn đề nào gây bức xúc nhất đối với người dân?', hint: '' },
+      { num: 'Câu 63', text: 'Nồng độ bụi do hoạt động giao thông vận tải của KĐT chiếm bao nhiêu % tổng lượng bụi?', hint: '' },
+      { num: 'Câu 64', text: 'Trung bình 1 ngày mỗi người (mỗi hộ dân) xả bao nhiêu kg rác thải/ngày?', hint: '' },
+      { num: 'Câu 66', text: 'Chất thải rắn được tính phí xả thải vào thuế BVMT từ năm nào?', hint: 'Bản scan mờ/nhòe chữ' }
+    ];
+
+    const QUESTIONS = [
+      // BỘ 1: Tổng hợp Luật BVMT 2020 & Cơ sở (42 câu)
+      { id:'s1_1', set:1, num:1, q:'Cơ quan nào có thẩm quyền ban hành Luật Bảo vệ môi trường ở Việt Nam?', options:['Quốc hội.','Chính phủ.','Bộ Tài nguyên và Môi trường.','Ủy ban nhân dân cấp tỉnh.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_2', set:1, num:2, q:'Luật Bảo vệ môi trường hiện hành của Việt Nam được ban hành vào năm nào?', options:['Năm 2020.','Năm 2014.','Năm 2018.','Năm 2022.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_3', set:1, num:3, q:'Kết cấu của Luật Bảo vệ môi trường năm 2020 gồm bao nhiêu chương, bao nhiêu điều?', options:['16 chương, 171 điều.','14 chương, 150 điều.','18 chương, 180 điều.','20 chương, 170 điều.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_4', set:1, num:4, q:'Nội dung về phạm vi điều chỉnh, đối tượng áp dụng và nguyên tắc bảo vệ môi trường trong Luật BVMT 2020?', options:['Chỉ quy định phạm vi điều chỉnh.','Chỉ quy định đối tượng áp dụng.','Chỉ quy định nguyên tắc bảo vệ môi trường.','Cả ba đáp án đều đúng.'], answer:3, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_5', set:1, num:5, q:'Đặc điểm pháp lý của Quy chuẩn kỹ thuật môi trường (QCVN) so với Tiêu chuẩn môi trường (TCVN)?', options:['Quy chuẩn môi trường không phải là văn bản tự nguyện (bắt buộc áp dụng).','Quy chuẩn môi trường chỉ áp dụng tự nguyện.','Tiêu chuẩn môi trường luôn bắt buộc áp dụng trong mọi trường hợp.','Cả QCVN và TCVN đều do doanh nghiệp tự ban hành.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_6', set:1, num:6, q:'Loại báo cáo dùng để phân tích, dự báo tác động của dự án đầu tư tới môi trường trước khi thực hiện?', options:['Báo cáo đánh giá tác động môi trường (ĐTM).','Báo cáo đánh giá môi trường chiến lược (ĐMC).','Báo cáo kiểm toán năng lượng.','Báo cáo giám sát tài chính.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_7', set:1, num:7, q:'Loại báo cáo đánh giá môi trường áp dụng đối với chiến lược, quy hoạch phát triển?', options:['Báo cáo đánh giá môi trường chiến lược (ĐMC).','Báo cáo đánh giá tác động môi trường (ĐTM).','Báo cáo đăng ký môi trường hộ gia đình.','Báo cáo kiểm định chất lượng sản phẩm.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_8', set:1, num:8, q:'Hệ thống quản lý môi trường cơ bản gồm bao nhiêu thành phần?', options:['Hệ thống có 6 thành phần.','Hệ thống có 3 thành phần.','Hệ thống có 4 thành phần.','Hệ thống có 8 thành phần.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_9', set:1, num:9, q:'Trong hệ thống Tự nhiên – Con người – Xã hội, yếu tố nào giữ vai trò quyết định?', options:['Con người có vai trò quyết định.','Khí hậu có vai trò quyết định.','Tài nguyên khoáng sản có vai trò quyết định.','Địa hình tự nhiên có vai trò quyết định.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_10', set:1, num:10, q:'Sự cân bằng và phát triển của môi trường phụ thuộc vào hệ thống tương tác nào?', options:['Phụ thuộc vào hệ thống Tự nhiên – Con người – Xã hội.','Chỉ phụ thuộc vào hệ thống Kinh tế – Tài chính.','Chỉ phụ thuộc vào yếu tố địa chất tự nhiên.','Chỉ phụ thuộc vào hệ thống pháp luật quốc tế.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_11', set:1, num:11, q:'Nguyên lý cơ bản của quản lý môi trường hướng tới phát triển bền vững là gì?', options:['Sống hòa hợp với thiên nhiên.','Khai thác tối đa tài nguyên để tăng trưởng nhanh.','Tách biệt hoàn toàn sản xuất khỏi môi trường.','Ưu tiên kinh tế trước, xử lý ô nhiễm sau.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_12', set:1, num:12, q:'Biện pháp kỹ thuật trực tiếp nhằm kiểm soát và giảm thiểu ô nhiễm môi trường?', options:['Dựa vào công nghệ xử lý.','Dựa vào tăng thuế thu nhập.','Dựa vào tuyên truyền vận động.','Dựa vào quy ước làng xã.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_13', set:1, num:13, q:'Cách thức điều tiết hành vi môi trường thông qua công cụ kinh tế?', options:['Sử dụng thuế và phí.','Sử dụng cưỡng chế hình sự.','Sử dụng mệnh lệnh đóng cửa ngay.','Sử dụng hương ước cộng đồng.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_14', set:1, num:14, q:'Văn bản nghị định đầu tiên quy định thi hành / xử phạt vi phạm BVMT giai đoạn đầu?', options:['Nghị định 26/CP (hoặc Nghị định 175/CP hướng dẫn Luật BVMT 1993).','Nghị định 45/2022/NĐ-CP.','Nghị định 68/2022/NĐ-CP.','Nghị định 08/2022/NĐ-CP.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_15', set:1, num:15, q:'Luật Bảo vệ môi trường năm 2020 bắt đầu có hiệu lực thi hành từ năm nào?', options:['Hiệu lực năm 2022 (từ ngày 01/01/2022).','Hiệu lực năm 2020 (từ ngày 01/07/2020).','Hiệu lực năm 2021 (từ ngày 01/01/2021).','Hiệu lực năm 2023 (từ ngày 01/01/2023).'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_16', set:1, num:16, q:'Mối quan hệ giữa các thành phần tự nhiên trong môi trường có đặc điểm gì?', options:['Là một thể thống nhất.','Hoàn toàn tách rời, độc lập.','Chỉ tác động một chiều không phản hồi.','Không chịu ảnh hưởng từ con người.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_17', set:1, num:17, q:'Các chức năng cơ bản của môi trường (không gian sống, nguồn tài nguyên, nơi chứa chất thải, lưu trữ thông tin)?', options:['Chỉ là không gian sống.','Chỉ là nguồn cung cấp tài nguyên.','Chỉ là nơi chứa chất thải.','Tất cả các đáp án đều đúng.'], answer:3, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_18', set:1, num:18, q:'Hình thức quản lý môi trường dựa trên tập quán, hương ước tại cộng đồng dân cư?', options:['Quy ước (công cụ tự quản cộng đồng / giáo dục truyền thông).','Luật hình sự.','Thuế bảo vệ môi trường.','Hạn ngạch xả thải (Quota).'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_19', set:1, num:19, q:'Số hiệu chính xác của Luật Bảo vệ môi trường năm 2020 là gì?', options:['Số 72/2020/QH14.','Số 55/2014/QH13.','Số 57/2010/QH12.','Số 45/2022/NĐ-CP.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_20', set:1, num:20, q:'Yếu tố ảnh hưởng trực tiếp đến việc bảo vệ môi trường tại các khu du lịch?', options:['Ý thức khách du lịch.','Tỷ giá hối đoái ngoại tệ.','Chính sách thuế xuất nhập khẩu.','Mức độ tự động hóa nhà máy.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_21', set:1, num:21, q:'Khái niệm "Môi trường" theo Luật Bảo vệ môi trường năm 2020 bao gồm những yếu tố nào?', options:['Bao gồm các yếu tố vật chất tự nhiên và nhân tạo quan hệ mật thiết với nhau, bao quanh con người, có ảnh hưởng đến đời sống, kinh tế, xã hội, sự tồn tại, phát triển của con người, sinh vật và tự nhiên.','Chỉ bao gồm không khí, đất và nước tự nhiên.','Chỉ bao gồm hệ sinh thái rừng và biển.','Chỉ bao gồm các công trình hạ tầng do con người xây dựng.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_22', set:1, num:22, q:'Khái niệm "Phát triển bền vững" chính thức được đưa ra rộng rãi vào năm nào (Báo cáo Brundtland)?', options:['Năm 1987 (Ủy ban Môi trường và Phát triển Thế giới – WCED).','Năm 1972 (Hội nghị Stockholm).','Năm 1992 (Hội nghị Rio).','Năm 2015 (Hội nghị Paris).'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_23', set:1, num:23, q:'Ba trụ cột chính luôn đồng hành trong mục tiêu Phát triển bền vững là gì?', options:['Kinh tế – Xã hội – Môi trường.','Chính trị – Quân sự – Văn hóa.','Nông nghiệp – Công nghiệp – Dịch vụ.','Giáo dục – Y tế – Giao thông.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_24', set:1, num:24, q:'Nghị định thư Kyoto được thông qua vào năm nào và nhằm mục tiêu gì?', options:['Năm 1997; mục tiêu cắt giảm lượng phát thải khí nhà kính gây biến đổi khí hậu.','Năm 1987; bảo vệ tầng ô-zôn.','Năm 1992; bảo tồn đa dạng sinh học.','Năm 2015; hạn chế rác thải nhựa đại dương.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_25', set:1, num:25, q:'Cơ chế linh hoạt nổi bật trong Nghị định thư Kyoto cho phép các nước phát triển đầu tư dự án giảm phát thải tại các nước đang phát triển?', options:['Cơ chế phát triển sạch (CDM – Clean Development Mechanism).','Cơ chế thuế biên giới carbon.','Cơ chế ký quỹ hoàn trả (DRS).','Cơ chế kiểm toán môi trường quốc tế.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_26', set:1, num:26, q:'Văn kiện quốc tế tiếp nối Nghị định thư Kyoto trong ứng phó biến đổi khí hậu toàn cầu được thông qua năm 2015?', options:['Thỏa thuận Paris về biến đổi khí hậu (2015 – COP21).','Công ước Basel về chất thải nguy hại.','Nghị định thư Montreal về tầng ô-zôn.','Công ước Ramsar về đất ngập nước.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_27', set:1, num:27, q:'Công ước quốc tế về buôn bán các loài động vật, thực vật hoang dã nguy cấp viết tắt là gì?', options:['Công ước CITES.','Công ước UNFCCC.','Công ước CBD.','Công ước Basel.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_28', set:1, num:28, q:'Cơ chế tác động chính của các công cụ kinh tế trong quản lý môi trường là gì?', options:['Điều chỉnh hành vi theo hướng có lợi cho môi trường bằng cách tác động trực tiếp vào chi phí và lợi ích của người gây ô nhiễm.','Cấm tuyệt đối mọi hoạt động sản xuất công nghiệp.','Xử phạt hình sự ngay khi phát sinh khí thải.','Thay thế hoàn toàn hệ thống quy chuẩn kỹ thuật.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_29', set:1, num:29, q:'Nguyên tắc PPP (Polluter Pays Principle) trong quản lý môi trường quy định điều gì?', options:['Nguyên tắc Người gây ô nhiễm phải trả tiền (đơn vị xả thải phải chịu chi phí khắc phục, xử lý ô nhiễm hoặc nộp phí/thuế).','Nguyên tắc Nhà nước chi trả toàn bộ chi phí xử lý ô nhiễm.','Nguyên tắc Người tiêu dùng miễn toàn bộ nghĩa vụ tài chính.','Nguyên tắc Doanh nghiệp tự nguyện đóng góp tùy khả năng.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_30', set:1, num:30, q:'Nguyên tắc BPP (Beneficiary Pays Principle) áp dụng đối với đối tượng nào?', options:['Nguyên tắc Người hưởng lợi phải trả tiền (áp dụng cho các tổ chức, cá nhân hưởng lợi từ dịch vụ hệ sinh thái, tài nguyên môi trường).','Chỉ áp dụng cho cơ quan thanh tra môi trường.','Chỉ áp dụng cho doanh nghiệp xả thải vượt chuẩn.','Áp dụng miễn trừ cho mọi dịch vụ hệ sinh thái.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_31', set:1, num:31, q:'Căn cứ tính Thuế tài nguyên là gì?', options:['Tính dựa trên sản lượng tài nguyên thương phẩm thực tế khai thác, giá tính thuế và thuế suất.','Tính dựa trên tổng số lao động của doanh nghiệp.','Tính dựa trên diện tích đất thuê và lợi nhuận ròng.','Tính dựa trên thiệt hại môi trường thực tế khi khai thác.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_32', set:1, num:32, q:'Đối tượng chịu Thuế bảo vệ môi trường là gì?', options:['Đánh vào các sản phẩm, hàng hóa khi sử dụng gây tác động xấu đến môi trường (xăng dầu, than đá, túi ni-lông, thuốc diệt cỏ...).','Đánh vào toàn bộ nông sản xuất khẩu.','Đánh vào dịch vụ y tế và giáo dục.','Đánh vào cồn sinh học etanol và năng lượng mặt trời.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_33', set:1, num:33, q:'Công cụ kinh tế tạo lập thị trường cho phép các doanh nghiệp mua bán, trao đổi quyền phát thải chất ô nhiễm?', options:['Hạn ngạch ô nhiễm / Giấy phép xả thải có thể chuyển nhượng (Quota).','Lệ phí cấp giấy phép môi trường.','Thuế thu nhập doanh nghiệp.','Hương ước bảo vệ môi trường.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_34', set:1, num:34, q:'Mục đích của công cụ Ký quỹ hoàn trả (Deposit-Refund System) trong quản lý môi trường?', options:['Khuyến khích người tiêu dùng/doanh nghiệp thu hồi, tái chế bao bì, sản phẩm thải bỏ hoặc đảm bảo phục hồi môi trường sau khai thác.','Tăng giá bán lẻ để giảm toàn bộ doanh thu ngành.','Thay thế hoạt động thanh tra môi trường định kỳ.','Trừng phạt hình sự đối với người sử dụng bao bì.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_35', set:1, num:35, q:'Cơ quan hành chính nhà nước có thẩm quyền cao nhất thống nhất quản lý nhà nước về bảo vệ môi trường ở Việt Nam?', options:['Chính phủ.','Quốc hội.','Sở Tài nguyên và Môi trường.','UBND cấp xã.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_36', set:1, num:36, q:'Cơ quan chuyên môn giúp Chính phủ thực hiện chức năng quản lý nhà nước về bảo vệ môi trường ở Trung ương?', options:['Bộ Tài nguyên và Môi trường (nay là Bộ Nông nghiệp và Môi trường theo cơ cấu mới, trong đề thi theo giáo trình là Bộ Tài nguyên và Môi trường).','Bộ Công Thương.','Sở Tài nguyên và Môi trường.','Thanh tra tỉnh.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_37', set:1, num:37, q:'Cấp hành chính thấp nhất trực tiếp thực hiện công tác quản lý nhà nước về môi trường tại cơ sở?', options:['UBND cấp xã (xã, phường, thị trấn).','Phòng Tài nguyên và Môi trường cấp huyện.','Sở Tài nguyên và Môi trường cấp tỉnh.','Chi cục Bảo vệ Môi trường.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_38', set:1, num:38, q:'Các hoạt động cốt lõi trong công tác quản lý môi trường tại địa phương bao gồm những gì?', options:['Cấp giấy phép môi trường, thanh tra – kiểm tra và lập kế hoạch kiểm soát ô nhiễm.','Chỉ ban hành luật bảo vệ môi trường mới.','Chỉ xét xử hình sự các tội phạm môi trường.','Chỉ nghiên cứu khoa học cơ bản ở viện quốc gia.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_39', set:1, num:39, q:'Theo Nghị định số 45/2022/NĐ-CP, mức phạt tiền tối đa đối với một hành vi vi phạm hành chính trong lĩnh vực BVMT của tổ chức là bao nhiêu?', options:['2 tỷ đồng (đối với cá nhân là 1 tỷ đồng).','500 triệu đồng.','1 tỷ đồng.','5 tỷ đồng.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_40', set:1, num:40, q:'Hình thức xử phạt vi phạm hành chính nhẹ nhất trong lĩnh vực bảo vệ môi trường?', options:['Cảnh cáo.','Phạt tiền.','Đình chỉ hoạt động.','Thu hồi giấy phép môi trường.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_41', set:1, num:41, q:'Trách nhiệm của doanh nghiệp/chủ dự án và cơ quan nhà nước trong quy trình ĐTM và khắc phục ô nhiễm?', options:['Doanh nghiệp có trách nhiệm lập báo cáo ĐTM; cơ quan chức năng có thẩm quyền thẩm định, phê duyệt và buộc phục hồi môi trường nếu gây ô nhiễm.','Cơ quan nhà nước tự lập ĐTM và doanh nghiệp tự phê duyệt.','Doanh nghiệp vừa lập vừa tự phê duyệt ĐTM.','Không bắt buộc lập ĐTM đối với dự án đầu tư.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s1_42', set:1, num:42, q:'Các lĩnh vực quản lý môi trường chuyên biệt theo vùng chức năng được đề cập trong các bộ đề?', options:['Quản lý môi trường đô thị, quản lý môi trường khu công nghiệp và quản lý môi trường nông nghiệp – nông thôn.','Chỉ quản lý môi trường không gian vũ trụ.','Chỉ quản lý môi trường công nghiệp nặng.','Chỉ quản lý môi trường ven biển.'], answer:0, explain:'', tags:['Nhiễu tự tạo'], generatedDistractors:true },
+
+      // BỘ 2: Đề 1 - Pháp luật & Bộ máy (20 câu)
+      { id:'s2_1', set:2, num:1, q:'Nghị định thư Kyoto được hình thành trên cơ sở công ước nào dưới đây?', options:['Công ước đa dạng sinh học','Công ước Viên về biến đổi tầng O3','Công ước khung của Liên hợp Quốc về biến đổi khí hậu toàn cầu','Công ước Cites về cấm buôn bán động vật hoang dã'], answer:2, explain:'Nghị định thư Kyoto (1997) trực thuộc UNFCCC nhằm cắt giảm khí nhà kính.', tags:[] },
+      { id:'s2_2', set:2, num:2, q:'Cơ chế phát triển sạch hình thành trên cơ sở nghị định thư nào?', options:['Nghị định thư montreal','Nghị định thư Kyoto','Nghị định thư Cartagena','Nghị định thư Nagoya'], answer:1, explain:'CDM quy định tại Điều 12 Nghị định thư Kyoto.', tags:[] },
+      { id:'s2_3', set:2, num:3, q:'Theo Luật BVMT 2020, hoạt động nào sau đây phải thực hiện ký quỹ cải tạo, phục hồi môi trường?', options:['Khai thác khoáng sản','Kinh doanh các sản phẩm độc hại','Tái chế phế liệu','Tất cả đều đúng'], answer:0, explain:'Điều 137 Luật BVMT 2020 quy định 3 hoạt động ký quỹ: khai thác khoáng sản, chôn lấp chất thải, nhập khẩu phế liệu.', tags:[] },
+      { id:'s2_4', set:2, num:4, q:'Hiện nay quỹ môi trường ở Việt Nam được hình thành ở mấy cấp?', options:['2','3','4','5'], answer:0, explain:'Điều 151 Luật BVMT 2020: cấp Trung ương (Quỹ BVMT Việt Nam) và cấp tỉnh.', tags:[] },
+      { id:'s2_5', set:2, num:5, q:'Bộ Tài nguyên và Môi trường hiện có bao nhiêu tổng cục (1/2023)?', options:['1','2','3','4'], answer:0, explain:'Theo NĐ 68/2022/NĐ-CP (hiệu lực 01/01/2023), giữ lại 1 tổng cục duy nhất là Tổng cục Khí tượng Thủy văn.', tags:[] },
+      { id:'s2_6', set:2, num:6, q:'Công ước CITES đề cập tới nội dung gì?', options:['Ngăn cấm buôn bán các loài động, thực vật hoang dã nguy cấp','Cấm vận chuyển chất thải nguy hại xuyên biên giới','Đa dạng sinh học','Chống biến đổi khí hậu'], answer:0, explain:'CITES kiểm soát/ngăn cấm buôn bán ĐV, TV hoang dã nguy cấp (B: Basel, C: CBD, D: UNFCCC).', tags:[] },
+      { id:'s2_7', set:2, num:7, q:'Đâu là tên cơ quan quản lý môi trường của Mỹ?', options:['UNEP','EPA','USDA','GEF'], answer:1, explain:'EPA (Environmental Protection Agency) là Cơ quan Bảo vệ Môi trường Hoa Kỳ.', tags:[] },
+      { id:'s2_8', set:2, num:8, q:'Cơ quan chịu trách nhiệm quản lý môi trường trên địa bàn tỉnh?', options:['Chi cục Bảo vệ Môi trường','Phòng Tài nguyên và môi trường','Sở Tài Nguyên và môi trường','Bộ Tài nguyên và môi trường'], answer:2, explain:'Sở TN&MT thuộc UBND cấp tỉnh.', tags:[] },
+      { id:'s2_9', set:2, num:9, q:'Nhân viên trực thuộc bộ Tài nguyên và môi trường:', options:['Cảnh sát môi trường','Thanh tra môi trường','Thanh tra thị trường','Tất cả các chức danh trên'], answer:1, explain:'Thanh tra môi trường trực thuộc Bộ TN&MT; Cảnh sát MT thuộc Bộ Công an.', tags:[] },
+      { id:'s2_10', set:2, num:10, q:'Mức xử phạt tiền cao nhất đối với 1 vi phạm quy định môi trường theo nghị định 45/2022/NĐ-CP:', options:['100 triệu đồng','500 triệu đồng','1 tỷ đồng','2 tỷ đồng'], answer:3, explain:'Khoản 1 Điều 6 NĐ 45/2022/NĐ-CP: tối đa 1 tỷ đồng (cá nhân), 2 tỷ đồng (tổ chức).', tags:[] },
+      { id:'s2_11', set:2, num:11, q:'Hoạt động thường nhật của cơ quan quản lý môi trường tại địa phương?', options:['Làm thủ tục duyệt và cấp phép môi trường','Thanh kiểm tra các cơ sở sản xuất kinh doanh','Lập kế hoạch kiểm soát môi trường','Tất cả các ý trên'], answer:3, explain:'Cả ba đều là nhiệm vụ thường xuyên của cơ quan QLMT địa phương.', tags:[] },
+      { id:'s2_12', set:2, num:12, q:'Ai là người có trách nhiệm lập báo cáo đánh giá tác động môi trường, lập kế hoạch bảo vệ môi trường tại cơ sở sản xuất kinh doanh?', options:['Cơ quan Quản lý môi trường','Phòng quản lý thương mại','Chính quyền địa phương','Chủ cơ sở sản xuất kinh doanh'], answer:3, explain:'Chủ dự án/cơ sở tự lập hoặc thuê tư vấn lập ĐTM trình cơ quan thẩm quyền.', tags:[] },
+      { id:'s2_13', set:2, num:13, q:'Ai là người có trách nhiệm phê duyệt báo cáo đánh giá tác động môi trường, lập kế hoạch bảo vệ môi trường tại cơ sở sản xuất kinh doanh?', options:['Cơ quan Quản lý môi trường','Phòng quản lý thương mại','Chính quyền địa phương','Chủ cơ sở sản xuất kinh doanh'], answer:0, explain:'Cơ quan QLNN có thẩm quyền thẩm định, phê duyệt ĐTM.', tags:[] },
+      { id:'s2_14', set:2, num:14, q:'Các hoạt động chính của thanh tra môi trường tại cơ sở sản xuất kinh doanh?', options:['Chụp ảnh, quay phim, xử phạt vi phạm về môi trường','Chất vấn, lập hồ sơ môi trường, lập biên bản, xử phạt, yêu cầu cơ sở xử lý môi trường','Giải đáp thắc mắc, khiếu nại của doanh nghiệp về lĩnh vực môi trường','Đình chỉ hoạt động, thu hồi giấy phép của doanh nghiệp vi phạm'], answer:1, explain:'Mô tả đầy đủ nhất các bước nghiệp vụ cốt lõi của thanh tra môi trường.', tags:[] },
+      { id:'s2_15', set:2, num:15, q:'Trường hợp nào doanh nghiệp bị cơ quan quản lý yêu cầu phục hồi môi trường?', options:['Hoạt động khai thác quá mức quy định cho phép','Hoạt động không được cấp phép','Gây ô nhiễm môi trường, lây lan dịch bệnh, suy thoái môi trường và cảnh quan','Tất cả các ý trên'], answer:3, explain:'Mọi hành vi nêu trên đều buộc khắc phục, phục hồi môi trường.', tags:[] },
+      { id:'s2_16', set:2, num:16, q:'Trường hợp doanh nghiệp bị cơ quan quản lý yêu cầu đưa sản phẩm ra khỏi lãnh thổ Việt Nam hoặc tái xuất hàng hoá?', options:['Hàng hoá, nguyên liệu nhập khẩu gây ô nhiễm môi trường','Hàng hoá, nguyên liệu nhập khẩu quý hiếm','Hàng hoá, nguyên liệu nhập khẩu nguy hại, không đúng quy định của ngành môi trường','Tất cả các ý trên'], answer:3, explain:'Trong bộ đề gốc chọn D (lưu ý B thực tế chỉ áp dụng với nhập khẩu trái phép).', tags:[] },
+      { id:'s2_17', set:2, num:17, q:'Cơ quan thấp nhất trong bộ máy quản lý nhà nước về môi trường?', options:['Bộ Tài nguyên và môi trường','Sở Tài nguyên và môi trường','Phòng Tài nguyên và môi trường','UBND cấp xã, phường'], answer:3, explain:'Trung ương → Tỉnh → Huyện → Xã/phường.', tags:[] },
+      { id:'s2_18', set:2, num:18, q:'Cơ quan có quyền lực cao nhất trong chỉ đạo, điều hành công tác bảo vệ môi trường ở Việt Nam?', options:['Quốc hội','Bộ chính trị','Chính phủ','Bộ Tài nguyên và môi trường'], answer:2, explain:'Chính phủ thống nhất chỉ đạo, điều hành hành chính nhà nước về BVMT (Quốc hội là lập pháp).', tags:[] },
+      { id:'s2_19', set:2, num:19, q:'Hình thức xử phạt nhẹ nhất do các lỗi vi phạm quy định môi trường?', options:['Thu hồi giấy phép môi trường','Phạt tiền','Cảnh cáo','Đóng cửa doanh nghiệp'], answer:2, explain:'Theo Điều 4 NĐ 45/2022/NĐ-CP, cảnh cáo là hình thức nhẹ nhất.', tags:[] },
+      { id:'s2_20', set:2, num:20, q:'Các hình thức thanh tra môi trường tại Việt Nam:', options:['Thanh tra toàn diện hoặc thanh tra theo từng điểm, cụm','Thanh tra theo đơn thư khiếu nại, tố cáo','Thanh tra theo chuyên đề hoặc yêu cầu của cơ quan quản lý','Tất cả các hình thức trên'], answer:3, explain:'Bao gồm toàn diện/điểm cụm, theo đơn thư và theo chuyên đề.', tags:[] },
+
+      // BỘ 3: Nông nghiệp & Làng nghề (20 câu)
+      { id:'s3_1', set:3, num:1, q:'Thông số COD trong nước thải làng nghề phản ánh đặc điểm gì của nước thải?', options:['Sự có mặt chất hữu cơ khó phân huỷ trong nước thải','Sự có mặt chất hữu cơ dễ phân huỷ sinh học trong nước thải','Sự có mặt chất hữu cơ dễ phân huỷ và khó phân huỷ sinh học trong nước thải','Sự có mặt chất vô cơ trong nước thải'], answer:2, explain:'', tags:[] },
+      { id:'s3_2', set:3, num:2, q:'Lựa chọn đáp án đầy đủ và chính xác nhất để hoàn thành nhận định sau: “Hương ước bảo vệ môi trường làng nghề là...”', options:['Công ước được người dân xây dựng nhằm đưa ra các quy định về bảo vệ môi trường làng nghề','Hiệp ước được người dân xây dựng nhằm đưa ra các quy định về bảo vệ môi trường làng nghề','Quy ước được người dân xây dựng nhằm đưa ra các quy định về bảo vệ môi trường làng nghề','Điều ước được người dân xây dựng nhằm đưa ra các quy định về bảo vệ môi trường làng nghề'], answer:2, explain:'', tags:[] },
+      { id:'s3_3', set:3, num:3, q:'Đâu là quy chuẩn kĩ thuật môi trường về nước thải chăn nuôi?', options:['QCVN 40','QCVN 25','QCVN 62','QCVN 14'], answer:2, explain:'', tags:[] },
+      { id:'s3_4', set:3, num:4, q:'Nước thải chứa nhiều kim loại nặng là đặc trưng của làng nghề nào sau đây?', options:['Làng nghề tái chế nhựa','Làng nghề chạm bạc','Làng nghề sản xuất gỗ','Làng nghề khai thác vật liệu xây dựng'], answer:1, explain:'', tags:[] },
+      { id:'s3_5', set:3, num:5, q:'Nước thải chứa nhiều kim loại nặng là đặc trưng của làng nghề nào sau đây?', options:['Làng nghề tái chế nhựa','Làng nghề chạm bạc','Làng nghề sản xuất gỗ','Làng nghề khai thác vật liệu xây dựng'], answer:1, explain:'Trùng Câu 4 trong tài liệu gốc.', tags:['Trùng Câu 4'] },
+      { id:'s3_6', set:3, num:6, q:'Nước thải làng nghề nào có nguy cơ gây ô nhiễm nước thải trầm trọng nhất nếu tính theo cùng quy mô?', options:['Làng nghề gốm sứ','Làng nghề dệt nhuộm','Làng nghề đồ gỗ thủ công mỹ nghệ','Làng nghề điêu khắc'], answer:1, explain:'', tags:[] },
+      { id:'s3_7', set:3, num:7, q:'Đặc điểm của khu công nghiệp làng nghề?', options:['Quy mô sản xuất tập trung, máy móc hiện đại như khu công nghiệp','Hệ thống sản xuất lẫn trong khu vực dân cư làng nghề','Hệ thống sản xuất tập trung, quy hoạch tại khu vực tách biệt dân cư làng nghề','Công nghiệp chế biến đồ truyền thống xuất khẩu'], answer:2, explain:'', tags:[] },
+      { id:'s3_8', set:3, num:8, q:'Nguy cơ ô nhiễm môi trường nghiêm trọng trong sản xuất nông nghiệp?', options:['Sử dụng các giống ngoại lai','Sử dụng công nghệ mới','Lạm dụng phân bón và thuốc trừ sâu','Biến đổi khí hậu'], answer:2, explain:'', tags:[] },
+      { id:'s3_9', set:3, num:9, q:'Phương thức sản xuất nông nghiệp được khuyến cáo áp dụng nhằm BVMT và bảo vệ sức khoẻ người dân?', options:['Nông nghiệp truyền thống','Nông nghiệp hiện đại','Vietgaps','Nông nghiệp công nghệ cao'], answer:2, explain:'', tags:[] },
+      { id:'s3_10', set:3, num:10, q:'Biện pháp kiểm soát dịch hại dựa vào cơ chế tự nhiên, không gây tác động đến môi trường?', options:['Phun thuốc hoá học','Biện pháp cày ải (Phơi khô ruộng sau cày)','Biện pháp làm dầm (Ngâm ruộng sau cày)','Sử dụng thiên địch'], answer:3, explain:'', tags:[] },
+      { id:'s3_11', set:3, num:11, q:'Thế giới khuyến cáo áp dụng biện pháp phòng trừ sâu bệnh nào là tối ưu?', options:['Biện pháp sinh học','Biện pháp hoá học','Phòng trừ dịch hại tổng hợp','Biện pháp lý học'], answer:2, explain:'', tags:[] },
+      { id:'s3_12', set:3, num:12, q:'Tiêu chí gắn chặt với bảo vệ và quản lý môi trường trong chương trình nông thôn mới?', options:['15','16','17','18'], answer:2, explain:'', tags:[] },
+      { id:'s3_13', set:3, num:13, q:'Quy định mật độ bể thu gom bao bì hoá chất bảo vệ thực vật tại đồng bằng sông Hồng?', options:['1 ha/bể','2 ha/bể','3 ha/bể','5 ha/bể'], answer:2, explain:'', tags:[] },
+      { id:'s3_14', set:3, num:14, q:'Tác hại của việc đốt rơm rạ trên đồng ruộng sau khi thu hoạch?', options:['Ô nhiễm không khí, khói bụi','Ô nhiễm đất','Cản trở giao thông','Ô nhiễm không khí và suy giảm tài nguyên'], answer:3, explain:'', tags:[] },
+      { id:'s3_15', set:3, num:15, q:'Nguyên nhân xảy ra hiện tượng phú dưỡng hoá nguồn nước tại nhiều vùng nông thôn?', options:['Tảo lam phát triển quá mạnh','Bèo tây phát triển quá mạnh','Dư thừa các chất dinh dưỡng tại các thuỷ vực','Do thiếu ô xy trong nước'], answer:2, explain:'', tags:[] },
+      { id:'s3_16', set:3, num:16, q:'Chất thải có nguy cơ gây hiệu ứng nhà kính từ sản xuất lúa nước mà thế giới khuyến nghị cần kiểm soát?', options:['Hơi nước','CO2','CH4','H2S'], answer:2, explain:'', tags:[] },
+      { id:'s3_17', set:3, num:17, q:'Tỷ lệ % các hộ chăn nuôi áp dụng các hệ thống xử lý chất thải tại Việt Nam?', options:['<30%','<40%','<50%','<60%'], answer:2, explain:'', tags:[] },
+      { id:'s3_18', set:3, num:18, q:'Ước tính lượng chất thải chăn nuôi năm 2023?', options:['60 triệu tấn','70 triệu tấn','80 triệu tấn','90 triệu tấn'], answer:1, explain:'', tags:[] },
+      { id:'s3_19', set:3, num:19, q:'Tỷ lệ dân số sống ở nông thôn Việt Nam?', options:['60%','70%','80%','90%'], answer:0, explain:'', tags:[] },
+      { id:'s3_20', set:3, num:20, q:'Lượng rác thải sinh hoạt phát sinh hàng ngày tại vùng nông thôn của Việt Nam?', options:['20.000 tấn','28.000 tấn','35.000 tấn','45.000 tấn'], answer:1, explain:'', tags:[] },
+
+      // BỘ 4: Đề 2 - Công cụ KT & QCVN (20 câu)
+      { id:'s4_1', set:4, num:1, q:'Đâu không phải đơn vị thuộc Bộ Tài Nguyên và môi trường?', options:['Tổng cục khí tượng thuỷ văn','Cục biển và hải đảo','Cục cảnh sát Môi trường','Cục kiểm soát ô nhiễm'], answer:2, explain:'Cục Cảnh sát phòng, chống tội phạm về môi trường trực thuộc Bộ Công an.', tags:[] },
+      { id:'s4_2', set:4, num:2, q:'Kinh tế phát triển tác động như thế nào đến môi trường?', options:['Tạo Tiềm lực tài chính trong BVMT','Gia tăng khai thác tài nguyên thiên nhiên','Gia tăng phát sinh các loại chất thải','Tất cả các vấn đề trên'], answer:3, explain:'Vừa tạo nguồn lực BVMT vừa tăng khai thác và chất thải.', tags:[] },
+      { id:'s4_3', set:4, num:3, q:'Quy chuẩn nào là quy chuẩn kĩ thuật môi trường về nước thải công nghiệp?', options:['QCVN05','QCVN62','QCVN14','QCVN40'], answer:3, explain:'QCVN 40: nước thải công nghiệp; 05: không khí; 62: chăn nuôi; 14: sinh hoạt.', tags:[] },
+      { id:'s4_4', set:4, num:4, q:'Công cụ thanh tra môi trường áp dụng hiệu quả cho hoạt động nào ở đô thị?', options:['Hoạt động sinh hoạt','Hoạt động giao thông','Hoạt động công nghiệp','Hoạt động nông nghiệp'], answer:2, explain:'Hiệu quả nhất với nguồn thải điểm tập trung, có pháp nhân cụ thể như công nghiệp.', tags:[] },
+      { id:'s4_5', set:4, num:5, q:'Nguyên nhân chính gây ô nhiễm môi trường nước ở hệ thống sông, kênh rạch chảy qua đô thị là gì?', options:['Nước thải sinh hoạt','Nước mưa','Nước thải nông nghiệp','Nước thải công nghiệp'], answer:0, explain:'Nước thải sinh hoạt khu dân cư chưa xử lý đạt chuẩn chiếm tải lượng lớn nhất ở sông rạch nội đô.', tags:[] },
+      { id:'s4_6', set:4, num:6, q:'Đâu là nhận định không đúng về Quy chuẩn kĩ thuật môi trường?', options:['Văn bản quy định giới hạn các thông số chất lượng môi trường xung quanh','Văn bản quy định giới hạn hàm lượng các chất ô nhiễm có trong chất thải','Văn bản ban hành dưới dạng tự nguyện áp dụng để bảo vệ môi trường','Văn bản quy định các yêu cầu kỹ thuật quản lý do cơ quan nhà nước có thẩm quyền ban hành'], answer:2, explain:'QCVN bắt buộc áp dụng; chỉ TCVN mới tự nguyện.', tags:[] },
+      { id:'s4_7', set:4, num:7, q:'Phát hiện nước thải đầu ra của một khu công nghiệp có một số chỉ tiêu vượt quá quy chuẩn môi trường cho phép, đóng vai trò là một nhà quản lý môi trường tại địa phương, anh/chị sẽ gặp ai để làm việc, xử lý?', options:['Chủ nhà máy, xí nghiệp trong khu công nghiệp đó','Nhà máy gần khu vực xả nước thải ô nhiễm nhất','Ban quản lý khu công nghiệp','Chính quyền địa phương'], answer:2, explain:'Đầu mối quản lý trực tiếp cửa xả chung KCN là Ban quản lý KCN.', tags:[] },
+      { id:'s4_8', set:4, num:8, q:'Thuế tài nguyên điều tiết trên quy mô nào?', options:['Quốc tế','Địa phương','Ngành','Quốc gia'], answer:3, explain:'Luật Thuế tài nguyên áp dụng thống nhất toàn quốc.', tags:[] },
+      { id:'s4_9', set:4, num:9, q:'Căn cứ nào sau đây không được dùng để tính thuế tài nguyên?', options:['Sản lượng tài nguyên thương phẩm khai thác trong kỳ','Thiệt hại đến môi trường khi khai thác một đơn vị tài nguyên','Giá tính thuế của một đơn vị tài nguyên khai thác','Thuế suất với mỗi loại tài nguyên khai thác'], answer:1, explain:'Điều 4 Luật Thuế TN 2009: Thuế = Sản lượng × Giá tính thuế × Thuế suất.', tags:[] },
+      { id:'s4_10', set:4, num:10, q:'Khi xảy ra Covid-19, sản phẩm nào sau đây không chịu thuế bảo vệ môi trường?', options:['Xăng','Than đá','Etanol','Nhiên liệu bay'], answer:2, explain:'Nhiên liệu bay chỉ giảm thuế 30%, Etanol không thuộc diện chịu thuế BVMT.', tags:[] },
+      { id:'s4_11', set:4, num:11, q:'Việt Nam bắt đầu không tính phí bảo vệ môi trường đối với xăng dầu từ năm nào?', options:['2011','2012','2015','2020'], answer:1, explain:'Luật Thuế BVMT 2010 hiệu lực từ 01/01/2012, thay phí xăng dầu bằng thuế BVMT.', tags:[] },
+      { id:'s4_12', set:4, num:12, q:'Đâu không phải là điều kiện để áp dụng công cụ kinh tế?', options:['Phải có nền kinh tế thị trường','Luật pháp chặt chẽ','GDP của quốc gia cao','Không có phương án nào'], answer:2, explain:'Các nước thu nhập trung bình vẫn áp dụng tốt công cụ kinh tế.', tags:[] },
+      { id:'s4_13', set:4, num:13, q:'Khoản tiền phải nộp khi đề nghị cấp giấy phép sử dụng môi trường gọi là gì?', options:['Thuế','Phí','Lệ phí','Quota ô nhiễm'], answer:2, explain:'Lệ phí gắn với giải quyết thủ tục hành chính cấp giấy phép.', tags:[] },
+      { id:'s4_14', set:4, num:14, q:'Cơ chế phát triển sạch (CDM) là một loại công cụ gì?', options:['Kinh tế','Pháp lý','Phụ trợ','Kỹ thuật'], answer:0, explain:'CDM thuộc Nghị định thư Kyoto là công cụ kinh tế dựa vào thị trường.', tags:[] },
+      { id:'s4_15', set:4, num:15, q:'Quỹ Bảo vệ môi trường Việt Nam trực thuộc?', options:['Chính phủ','Quốc hội','Địa phương','Bộ TNMT'], answer:3, explain:'Theo QĐ 82/2002 & QĐ 78/2014 (theo tên cơ cấu cũ).', tags:[] },
+      { id:'s4_16', set:4, num:16, q:'Trong các quỹ sau đây, quỹ nào hoạt động sớm nhất?', options:['Quỹ BVMT toàn cầu','Quỹ Bvmt quốc gia','Quỹ BVMT Hà Nội','Quỹ BVMT ngành than'], answer:0, explain:'GEF thành lập thí điểm năm 1991, trước các quỹ trong nước.', tags:[] },
+      { id:'s4_17', set:4, num:17, q:'Ký quỹ hoàn trả áp dụng với đối tượng nào?', options:['Hoạt động phát triển kinh tế gây ô nhiễm môi trường trầm trọng','Người tiêu dùng kinh doanh sản phẩm độc hại','Người kinh doanh những sản phẩm độc hại','Người tiêu dùng và người kinh doanh những sản phẩm độc hại'], answer:3, explain:'DRS tác động cả người tiêu dùng lẫn nhà kinh doanh trong chuỗi thu hồi.', tags:[] },
+      { id:'s4_18', set:4, num:18, q:'Đối tượng nào sau đây phải lập báo cáo đánh giá tác động môi trường?', options:['Quy hoạch phát triển đường bộ','Chiến lược phát triển kinh tế','Chiến lư...','Tất cả đều sai'], answer:3, explain:'Quy hoạch và chiến lược phải lập ĐMC, không phải ĐTM.', tags:[] },
+      { id:'s4_19', set:4, num:19, q:'Loại công cụ nào cho phép các cơ sở sản xuất trao đổi, buôn bán các giấy phép phát thải với nhau?', options:['Quota ô nhiễm','Thuế tài nguyên','Giấy phép môi trường','Phí môi trường'], answer:0, explain:'Quota ô nhiễm là hạn ngạch phát thải có thể chuyển nhượng.', tags:[] },
+      { id:'s4_20', set:4, num:20, q:'Đâu là quy chuẩn Việt Nam quy định về chất lượng không khí ở môi trường xung quanh?', options:['QCVN 14','QCVN05','QCVN 62','QCVN 08'], answer:1, explain:'QCVN 05 quy định chất lượng không khí xung quanh.', tags:[] },
+
+      // BỘ 5: PDF Photo Mạnh Hào (52 câu: 36 MCQ + 16 short-answer converted)
+      { id:'s5_1', set:5, num:1, q:'Công cụ nào sau đây không phải là công cụ kinh tế trong quản lý môi trường?', options:['Cota','Cơ chế phát triển sạch','Nhãn sinh thái','Quy hoạch Môi trường'], answer:3, explain:'Quy hoạch môi trường không phải công cụ kinh tế. Lưu ý trong tài liệu gốc ghi chú: "1 đề có ít nhất 5 câu này, học kỹ công cụ kinh tế vào!".', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_2', set:5, num:2, q:'Căn cứ nào sau đây không phải căn cứ tính thuế tài nguyên?', options:['Số lượng tài nguyên thương phẩm khai thác trong kỳ','Thiệt hại đến MT khi khai thác 1 đơn vị tài nguyên','Giá tính thuế trên 1 đơn vị TN','Thuế suất TN'], answer:1, explain:'3 căn cứ tính thuế TN gồm sản lượng, giá tính thuế và thuế suất. (Trùng ý Đề 2 Câu 9).', tags:['Mới','PDF không tô đáp án (đối chiếu luật)','Trùng kiến thức'] },
+      { id:'s5_3', set:5, num:3, q:'Có mấy loại tài nguyên được tính thuế?', options:['5','6','7','8'], answer:3, explain:'PDF không ghi sẵn đáp án. Theo Điều 2 Luật Thuế tài nguyên 2009 liệt kê 8 nhóm tài nguyên cụ thể (cộng mục 9 "tài nguyên khác do UBTVQH quy định"); tùy giáo trình cũ có thể tính 7 — cần đối chiếu lại slide giảng viên.', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_4', set:5, num:4, q:'Theo luật thuế tài nguyên, loại nào được miễn thuế?', options:['Nước thiên nhiên dùng cho sản xuất thủy điện phục vụ sinh hoạt / hộ gia đình','Nước thiên nhiên dùng cho Nông nghiệp','Cả A và B đúng','Cả A, B và C đều sai'], answer:2, explain:'Theo Luật Thuế TN 2009 (Điều 9), cả nước dùng cho thủy điện hộ GĐ/cá nhân tự sản xuất phục vụ sinh hoạt và nước dùng cho nông nghiệp đều được miễn thuế (sửa đổi sau chuyển sang diện không chịu thuế). Lưu ý phương án D trong PDF bị in lỗi câu chữ.', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_5', set:5, num:5, q:'Thuế tài nguyên là gì?', options:['Loại thuế nhằm điều tiết thu nhập của hoạt động khai thác tài nguyên thiên nhiên','Loại thuế nhằm điều tiết hoạt động khai thác TNTN của đất nước','Loại thuế nhằm điều tiết ô nhiễm do hoạt động khai thác TNTN','Loại thuế nhằm điều tiết thu nhập của hoạt động chế biến TN'], answer:0, explain:'Theo định nghĩa phổ biến trong giáo trình Việt Nam, thuế tài nguyên điều tiết thu nhập (địa tô tài nguyên) từ hoạt động khai thác tài nguyên thiên nhiên.', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_6', set:5, num:6, q:'Luật thuế tài nguyên bắt đầu có hiệu lực từ năm nào?', options:['2005','2007','2010','2012'], answer:2, explain:'Luật Thuế tài nguyên 45/2009/QH12 chính thức có hiệu lực từ ngày 01/07/2010 (PDF gốc ghi chú (1.7.2010) ngay cạnh phương án C).', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_7', set:5, num:7, q:'Luật bảo vệ môi trường có hiệu lực từ năm nào?', options:['2001','2003','2005','2015'], answer:3, explain:'Theo mốc thời gian của bộ đề cũ này (trích Luật BVMT 2014 ở Câu 50), Luật BVMT 2014 có hiệu lực từ 01/01/2015. Lưu ý hiện hành là Luật BVMT 2020 (hiệu lực từ 01/01/2022).', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_8', set:5, num:8, q:'Tài nguyên nào sau đây được miễn thuế?', options:['Gỗ','Khí thiên nhiên','Nước khoáng','Nước thiên nhiên do hoạt động ngư nghiệp'], answer:3, explain:'Nước thiên nhiên dùng cho nông, lâm, ngư, diêm nghiệp thuộc diện miễn/không chịu thuế tài nguyên.', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_9', set:5, num:9, q:'Đối tượng nào sau đây được miễn thuế tài nguyên?', options:['Người nộp thuế TN gặp thiên tai bất ngờ, gây tổn thất...','Người nộp thuế TN gặp hỏa hoạn bất ngờ, gây tổn thất...','Cả A và B','Không có đối tượng nào'], answer:2, explain:'Theo Điều 9 Luật Thuế TN 2009, người nộp thuế gặp thiên tai, hỏa hoạn, tai nạn bất ngờ gây tổn thất tài nguyên đã kê khai/nộp thuế được xét miễn, giảm thuế.', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_10', set:5, num:10, q:'Nguyên tắc tính thuế môi trường là gì?', options:['Thuế = chi phí xử lý ô nhiễm và cải tạo môi trường','Thuế > chi phí xử lý ô nhiễm và cải tạo MT','Thuế >= chi phí xử lý ô nhiễm và cải tạo Môi trường','Tùy thuộc vào mức độ độc hại chất gây ô nhiễm'], answer:2, explain:'Nguyên tắc để tạo động lực giảm thải: mức thuế phải lớn hơn hoặc bằng chi phí xử lý ô nhiễm và cải tạo môi trường (tránh tình trạng đóng thuế rẻ hơn tự xử lý).', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_11', set:5, num:11, q:'Thuế môi trường là khoản thu vào ngân sách nào?', options:['Quốc gia','Địa phương','Quỹ Môi trường','Quỹ đầu tư doanh nghiệp (bổ sung)'], answer:0, explain:'PDF gốc ngắt trang nên chỉ có 3 phương án A/B/C (D được bổ sung làm nhiễu). Thuế BVMT là khoản thu vào ngân sách nhà nước (Quốc gia).', tags:['Mới','PDF không tô đáp án (đối chiếu luật)','Đề gốc khuyết chữ/D'] },
+      { id:'s5_12', set:5, num:12, q:'Loại thuế nào sau đây đánh vào giá trị sản phẩm hàng hóa gây ô nhiễm môi trường?', options:['Thuế trực thu','Thuế xả thải','Thuế gián thu','Cả A và B là đúng'], answer:2, explain:'Thuế gián thu (như Thuế BVMT hiện hành) đánh vào giá cả hàng hóa/sản phẩm khi sử dụng gây tác động xấu đến môi trường.', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_13', set:5, num:13, q:'Đâu không phải là mục tiêu của thuế môi trường?', options:['Tạo ra nguồn thu cho ngân sách nhà nước','Điều tiết các hoạt động có ảnh hưởng tới môi trường','Nhằm tác động đến hành vi ứng xử của người tiêu dùng','Tạo ra nguồn kinh phí cho hoạt động BVMT'], answer:3, explain:'PDF không ghi sẵn đáp án. Về pháp lý ngân sách, tiền THUẾ nộp vào NSNN chung (không ràng buộc trực tiếp thành quỹ kinh phí riêng như Phí/Quỹ BVMT) → chọn D. Tuy nhiên, một số đáp án đề cũ có thể hiểu khác (A) — nên đối chiếu thêm slide giảng viên.', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_14', set:5, num:14, q:'Luật thuế BVMT có hiệu lực từ năm nào?', options:['2010','2012','2013','2014'], answer:1, explain:'Luật Thuế BVMT số 57/2010/QH12 có hiệu lực từ 01/01/2012. (Trùng kiến thức Đề 2 Câu 11).', tags:['Mới','PDF không tô đáp án (đối chiếu luật)','Trùng kiến thức'] },
+      { id:'s5_15', set:5, num:15, q:'Sản phẩm nào sau đây không chịu thuế BVMT?', options:['Xăng','Etanol','Than đá','Túi nilon'], answer:1, explain:'Etanol không thuộc danh mục hàng hóa chịu thuế BVMT. (Trùng kiến thức Đề 2 Câu 10).', tags:['Mới','PDF không tô đáp án (đối chiếu luật)','Trùng kiến thức'] },
+      { id:'s5_16', set:5, num:16, q:'Sản phẩm nào sau đây chịu thuế BVMT?', options:['Ắc quy','Thuốc trừ mối thuộc diện hạn chế sử dụng','Hóa chất tẩy rửa','Phân bón hóa học'], answer:1, explain:'Theo Điều 3 Luật Thuế BVMT 2010, thuốc trừ mối thuộc diện hạn chế sử dụng là một trong 8 nhóm hàng hóa chịu thuế BVMT.', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_17', set:5, num:17, q:'Phí Môi trường là:', options:['Khoản thu của ngân sách nhà nước dành cho hoạt động BVMT','[Khoản thu...] nhằm xử lý ô nhiễm','[Khoản thu...] đối với cá nhân hay tổ chức gây ô nhiễm','[Khoản thu...] khi nhà nước xử lý hành chính về MT'], answer:2, explain:'Bản scan bị mất phần đầu của các phương án B, C, D. Trong định nghĩa quản lý môi trường, phí MT là khoản thu đối với cá nhân/tổ chức gây ô nhiễm (theo nguyên tắc PPP). Phương án D thực chất mô tả Lệ phí môi trường.', tags:['Mới','PDF không tô đáp án (đối chiếu luật)','Đề gốc khuyết chữ/D'] },
+      { id:'s5_18', set:5, num:18, q:'Phí BVMT hiện nay (theo mốc bộ đề cũ) có ở những khoản nào?', options:['Nước thải, CTR','Phí vệ sinh MT, nước thải, CTR, khoáng sản','Nước thải, CTR, khai thác khoáng sản, khí thải','Nước thải, CTR, khí thải'], answer:1, explain:'Ở thời điểm bộ đề cũ (khoảng giai đoạn Luật BVMT 2014), Việt Nam thu phí vệ sinh MT, nước thải, CTR và khai thác khoáng sản (chưa triển khai thu phí khí thải như quy định mới về sau).', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_19', set:5, num:19, q:'Phí thu gom xử lý rác thải là:', options:['Phí sản phẩm','Phí sử dụng','Phí xả thải','Phí vệ sinh môi trường'], answer:3, explain:'Trong thực tế hành chính tại Việt Nam thường gọi trực tiếp là phí vệ sinh môi trường (như ở Câu 18). Lưu ý: theo phân loại công cụ kinh tế OECD, phí thu gom/xử lý rác mang bản chất phí sử dụng dịch vụ (user charge).', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_20', set:5, num:20, q:'Phí được cộng thêm vào xăng dầu là:', options:['Phí sản phẩm','Phí sử dụng','Phí xả thải','Lệ phí MT'], answer:0, explain:'Phí sản phẩm (product charge) được tính trực tiếp vào giá sản phẩm gây ô nhiễm khi tiêu dùng (xăng dầu, túi ni lông...).', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_21', set:5, num:21, q:'Khoản tiền phải nộp khi được cấp ISO 2004 (ISO 14001:2004) là:', options:['Thuế MT','Phí MT','Lệ phí MT','Cota ô nhiễm'], answer:2, explain:'Khoản thu khi giải quyết thủ tục cấp giấy phép, chứng nhận gọi là Lệ phí MT (tương tự Đề 2 Câu 13).', tags:['Mới','PDF không tô đáp án (đối chiếu luật)','Trùng kiến thức'] },
+      { id:'s5_22', set:5, num:24, q:'Thuế thu tại nhà máy (nguồn thải) là:', options:['Thuế trực thu','Thuế thu trên sản phẩm (người tiêu dùng)','Thuế gián thu','Lệ phí môi trường (bổ sung)'], answer:0, explain:'PDF gốc chỉ có 3 phương án đầu (D được bổ sung làm nhiễu). Thuế thu trực tiếp tại nhà máy theo lượng phát thải được xếp là thuế trực thu.', tags:['Mới','PDF không tô đáp án (đối chiếu luật)','Đề gốc khuyết chữ/D'] },
+      { id:'s5_23', set:5, num:25, q:'Một nhà máy nhiệt điện phải trả:', options:['Thuế tài nguyên','Thuế môi trường','Lệ phí môi trường','ĐTM','Cả 4 đáp án trên'], answer:4, explain:'Nhà máy nhiệt điện phải lập ĐTM khi đầu tư, nộp thuế tài nguyên (khai thác nước/nhiên liệu), thuế BVMT và lệ phí cấp phép môi trường. (Giữ nguyên đủ 5 phương án A–E từ PDF gốc!).', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_24', set:5, num:28, q:'Quỹ BVMT là một công cụ:', options:['Kinh tế','Luật pháp','Kỹ thuật','Phụ trợ'], answer:0, explain:'Quỹ BVMT là công cụ kinh tế hỗ trợ tài chính cho hoạt động BVMT.', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_25', set:5, num:29, q:'Quỹ BVMT (Việt Nam) được thành lập từ năm nào?', options:['2000','2002','2005','2014'], answer:1, explain:'Quỹ BVMT Việt Nam được thành lập theo Quyết định 82/2002/QĐ-TTg năm 2002.', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_26', set:5, num:30, q:'Quỹ BVMT (Việt Nam) thuộc cơ quan nào?', options:['Chính phủ','Bộ TNMT','Sở TNMT','Tất cả đều sai'], answer:1, explain:'Theo cơ cấu trong đề cũ, Quỹ BVMT Việt Nam trực thuộc Bộ TN&MT (trùng Đề 2 Câu 15).', tags:['Mới','PDF không tô đáp án (đối chiếu luật)','Trùng kiến thức'] },
+      { id:'s5_27', set:5, num:32, q:'Chức năng của quỹ BVMT là:', options:['Tiếp nhận từ các nguồn vốn','Tiếp nhận tài trợ, đóng góp, ủy thác của cá nhân trong và ngoài nước','Hỗ trợ tài chính cho hoạt động BVMT trên phạm vi toàn quốc','Tất cả các đáp án trên'], answer:3, explain:'Quỹ thực hiện cả việc tiếp nhận nguồn vốn, nhận tài trợ/ủy thác và hỗ trợ tài chính trên phạm vi toàn quốc.', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_28', set:5, num:37, q:'Đối tượng nào sau đây phải lập ĐTM?', options:['Dự án xây dựng chợ đầu mối','Dự án quy hoạch ngành nhiệt điện','Dự án chiến lược phát triển nông nghiệp','Cả B và C'], answer:0, explain:'Dự án xây dựng chợ đầu mối là dự án đầu tư cụ thể (→ ĐTM). B và C là quy hoạch/chiến lược (→ ĐMC).', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_29', set:5, num:38, q:'Công cụ nào ra đời để khắc phục hạn chế của ĐTM?', options:['CDM (Cơ chế phát triển sạch)','ĐMC (Đánh giá môi trường chiến lược)','LCA (Đánh giá vòng đời sản phẩm)','Quy hoạch môi trường'], answer:1, explain:'ĐTM chỉ đánh giá từng dự án riêng lẻ; ĐMC ra đời để đánh giá tác động sớm ở cấp chiến lược, quy hoạch, kế hoạch.', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_30', set:5, num:45, q:'Loại thuế môi trường nào là loại thuế đánh vào lượng chất thải độc hại thải ra ngoài môi trường?', options:['Thuế trực thu','Thuế gián thu','Thuế xả thải','Cả A, B, C sai'], answer:2, explain:'Thuế xả thải (emission tax) đánh trực tiếp vào khối lượng/nồng độ chất ô nhiễm thải ra môi trường (mang bản chất là thuế trực thu, nhưng đáp án đặc hiệu nhất là Thuế xả thải).', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_31', set:5, num:46, q:'Yếu tố cần xem xét khi quyết định có cho phép dự án được thực hiện hay không?', options:['Tác động của dự án tới MT','Yếu tố chính trị','Yếu tố kinh tế','Cả 3 yếu tố trên'], answer:3, explain:'Cần cân nhắc đồng bộ cả môi trường, chính trị và kinh tế.', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_32', set:5, num:47, q:'ĐTM có thể xem là công cụ:', options:['SXSH','Phòng ngừa ô nhiễm','Cơ chế phát triển sạch (CDM)','Tất cả các đáp án trên'], answer:1, explain:'ĐTM thực hiện trước khi triển khai dự án nhằm dự báo và phòng ngừa ô nhiễm ngay từ đầu.', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_33', set:5, num:49, q:'Đánh giá môi trường chiến lược (ĐMC) là công cụ:', options:['Kinh tế','Luật pháp','Kỹ thuật','Phụ trợ'], answer:2, explain:'PDF không ghi sẵn đáp án. Theo phân loại phổ biến trong giáo trình QLMT, ĐTM/ĐMC/LCA thuộc nhóm Kỹ thuật; tuy nhiên một số tài liệu/đáp án lại xếp ĐMC vào Luật pháp/Chính sách — nên kiểm tra lại slide giảng viên.', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_34', set:5, num:50, q:'Theo luật bảo vệ môi trường 2014, ĐMC là việc ........ các tác động đến Môi trường của chiến lược, quy hoạch, kế hoạch dự án trước khi phê duyệt nhằm đảm bảo phát triển bền vững.', options:['Phân tích dự báo','Phân tích đánh giá','Dự báo đánh giá','Liệt kê mô tả'], answer:0, explain:'Theo Khoản 22 Điều 3 Luật BVMT 2014: "phân tích, dự báo tác động đến môi trường...".', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_35', set:5, num:51, q:'Đối tượng nào sau đây phải lập báo cáo đánh giá môi trường chiến lược (ĐMC)?', options:['Dự án xây dựng KCN','Dự án xây dựng khu kinh tế của tỉnh','Dự án quy hoạch sử dụng đất của huyện','Dự án xây dựng ngành nông nghiệp'], answer:2, explain:'Quy hoạch sử dụng đất thuộc nhóm quy hoạch phải lập ĐMC; các phương án A, B, D là dự án xây dựng cụ thể.', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      { id:'s5_36', set:5, num:52, q:'Đối tượng nào sau đây không phải lập báo cáo đánh giá môi trường chiến lược?', options:['Dự án quy hoạch sử dụng đất cấp Quốc gia','Dự án chiến lược phát triển nông thôn','Dự án quy hoạch và phát triển rừng liên tỉnh','Dự án xây dựng khu công nghiệp'], answer:3, explain:'Dự án xây dựng khu công nghiệp là dự án đầu tư cụ thể nên lập ĐTM, không phải ĐMC.', tags:['Mới','PDF không tô đáp án (đối chiếu luật)'] },
+      // 16 short-answer-with-key converted to MCQ
+      { id:'s5_37', set:5, num:23, q:'Khi nào phải nộp lệ phí môi trường?', options:['Khi làm xong thủ tục hành chính liên quan tới môi trường','Khi mua sắm sản phẩm tiêu dùng hàng ngày','Khi doanh nghiệp ngừng sản xuất','Hàng tháng khi phát sinh nước thải'], answer:0, explain:'Đáp án lấy nguyên văn từ PDF Photo Mạnh Hào (Câu 23).', tags:['Mới','Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s5_38', set:5, num:26, q:'CDM (trong bản scan gõ là CĐM) là viết tắt của:', options:['Cơ chế phát triển sạch','Chương trình phát triển môi trường','Cơ chế kiểm soát chất thải','Công cụ định giá môi trường'], answer:0, explain:'Clean Development Mechanism thuộc Nghị định thư Kyoto.', tags:['Mới','Nhiễu tự tạo','Trùng kiến thức'], generatedDistractors:true },
+      { id:'s5_39', set:5, num:27, q:'LCA (trong bản scan gõ nhầm là ECA) là viết tắt của:', options:['Đánh giá vòng đời sản phẩm','Đánh giá tác động môi trường','Kiểm toán môi trường nội bộ','Cơ chế phát triển sạch'], answer:0, explain:'Life Cycle Assessment. Bản PDF scan ghi "ECA", là lỗi đánh máy của "LCA".', tags:['Mới','Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s5_40', set:5, num:31, q:'Mục đích của Quỹ BVMT (theo tài liệu ôn tập PDF)?', options:['Lấy tiền từ doanh nghiệp, cá nhân, tổ chức nhằm bảo vệ MT','Cấp phép khai thác khoáng sản quốc gia','Ban hành quy chuẩn kỹ thuật môi trường','Xử phạt hình sự vi phạm môi trường'], answer:0, explain:'Giữ nguyên nội dung đáp án ngắn trong PDF gốc (Câu 31).', tags:['Mới','Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s5_41', set:5, num:33, q:'VEPF là viết tắt của tổ chức nào?', options:['Quỹ BVMT Việt Nam','Quỹ Môi trường Toàn cầu','Tổng cục Môi trường Việt Nam','Cơ quan Bảo vệ Môi trường Hoa Kỳ'], answer:0, explain:'Vietnam Environment Protection Fund (VEPF).', tags:['Mới','Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s5_42', set:5, num:34, q:'Theo tài liệu ôn tập (mốc Luật BVMT 2014), Kế hoạch BVMT có bao nhiêu nội dung?', options:['6 nội dung','4 nội dung','8 nội dung','10 nội dung'], answer:0, explain:'Ghi theo số liệu câu hỏi học vẹt trong PDF gốc (Câu 34).', tags:['Mới','Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s5_43', set:5, num:35, q:'Theo tài liệu ôn tập (mốc Luật BVMT 2014), báo cáo ĐTM có bao nhiêu nội dung?', options:['11 nội dung','6 nội dung','10 nội dung','14 nội dung'], answer:0, explain:'Ghi theo số liệu trong PDF gốc (Câu 35).', tags:['Mới','Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s5_44', set:5, num:36, q:'Theo tài liệu ôn tập (mốc Luật BVMT 2014), báo cáo ĐMC có bao nhiêu nội dung?', options:['10 nội dung','6 nội dung','8 nội dung','11 nội dung'], answer:0, explain:'Ghi theo số liệu trong PDF gốc (Câu 36).', tags:['Mới','Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s5_45', set:5, num:39, q:'Nguyên tắc nào sau đây KHÔNG phải là nguyên tắc dùng để xây dựng chiến lược BVMT?', options:['BVMT là 1 nguyên tắc không thể thay đổi','BVMT gắn liền với phát triển bền vững','Phòng ngừa là chính kết hợp khắc phục ô nhiễm','BVMT là trách nhiệm của toàn xã hội'], answer:0, explain:'Nội dung đáp án đúng theo ghi chép PDF gốc (Câu 39).', tags:['Mới','Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s5_46', set:5, num:41, q:'Lệ phí môi trường là khoản thu của ngân sách nhà nước để:', options:['Giải quyết công việc hành chính nhà nước theo thẩm quyền được quy định','Tạo lợi nhuận thương mại cho doanh nghiệp','Xử phạt hình sự hành vi phá rừng','Bồi thường trực tiếp cho người dân bị ngập lụt'], answer:0, explain:'Đáp án lấy từ PDF gốc (Câu 41).', tags:['Mới','Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s5_47', set:5, num:43, q:'Bộ tiêu chuẩn ISO 14000 bao gồm mấy hệ thống, mấy lĩnh vực?', options:['2 hệ thống, 6 lĩnh vực','1 hệ thống, 4 lĩnh vực','3 hệ thống, 5 lĩnh vực','2 hệ thống, 8 lĩnh vực'], answer:0, explain:'Đáp án học vẹt ghi rõ trong PDF gốc (Câu 43).', tags:['Mới','Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s5_48', set:5, num:44, q:'Đâu không phải là thành phần thuộc bộ tiêu chuẩn ISO 14000?', options:['ĐTM','Hệ thống quản lý môi trường (ISO 14001)','Nhãn sinh thái (ISO 14020)','Đánh giá vòng đời sản phẩm (ISO 14040)'], answer:0, explain:'ĐTM là công cụ pháp lý/kỹ thuật đánh giá dự án, không thuộc bộ tiêu chuẩn ISO 14000.', tags:['Mới','Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s5_49', set:5, num:53, q:'Sắp xếp các hình thức sau theo thứ tự mức độ tăng dần:', options:['Ô nhiễm MT → Suy thoái MT → Khủng hoảng MT','Suy thoái MT → Ô nhiễm MT → Khủng hoảng MT','Ô nhiễm MT → Khủng hoảng MT → Suy thoái MT','Khủng hoảng MT → Suy thoái MT → Ô nhiễm MT'], answer:0, explain:'Thứ tự diễn biến mức độ nghiêm trọng tăng dần từ ô nhiễm đến suy thoái rồi khủng hoảng môi trường.', tags:['Mới','Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s5_50', set:5, num:54, q:'Cách phân loại công cụ QLMT thành Luật pháp/Chính sách, Kinh tế, Kỹ thuật, Phụ trợ là dựa theo hình thức phân loại gì?', options:['Phân loại theo bản chất','Phân loại theo phạm vi địa lý','Phân loại theo thời gian áp dụng','Phân loại theo ngành kinh tế'], answer:0, explain:'Đáp án ghi trực tiếp trong PDF gốc (Câu 54 trang 9).', tags:['Mới','Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s5_51', set:5, num:55, q:'Có mấy loại đánh giá môi trường?', options:['3 loại','2 loại','4 loại','5 loại'], answer:0, explain:'Theo đáp án ghi trong PDF gốc (Câu 55).', tags:['Mới','Nhiễu tự tạo'], generatedDistractors:true },
+      { id:'s5_52', set:5, num:65, q:'Theo ghi chú trong PDF gốc, chất thải rắn là chất thải phát sinh nhiều nhất từ hoạt động nào?', options:['Y tế','Du lịch','Giáo dục','Văn phòng hành chính'], answer:0, explain:'Theo ghi chú "(y tế)" trực tiếp trên đề PDF Photo Mạnh Hào (Câu 65). Lưu ý phản biện: xét tổng khối lượng thực tế chung thường là công nghiệp/xây dựng/sinh hoạt; câu gốc có thể hỏi về loại chất thải rắn nguy hại hoặc bị thiếu chữ — nên đối chiếu lại giáo trình.', tags:['Mới','Nhiễu tự tạo'], generatedDistractors:true }
+    ];
+
+    const STORAGE_KEY = 'qlmt_study_v2';
+    const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+    const app = {
+      state: {
+        theme: 'dark',
+        selectedSet: 'all',
+        shuffleQ: true,
+        shuffleOpts: true,
+        wrongOnly: false,
+        hideGen: false,
+        autoTTS: false,
+        masteryReq: 1,
+        stats: {}, // id -> { right, wrong, streak, mastered }
+        bestExam: null,
+        totalRight: 0,
+        totalAttempts: 0,
+        globalStreak: 0
+      },
+      mode: 'cram',
+      // Cram
+      cramQ: [],
+      cramIdx: 0,
+      cramAns: {},
+      cramRetryCount: 0,
+      // Exam
+      examCount: 20,
+      examList: [],
+      examIdx: 0,
+      examAns: {},
+      examRemain: 1200,
+      examTimer: null,
+      // Flashcard
+      fcList: [],
+      fcIdx: 0,
+      fcFlipped: false,
+      // Cheat sheet
+      csMask: false,
+      csRevealed: new Set(),
+
+      init() {
+        this.loadState();
+        this.applyTheme();
+        this.syncUI();
+        this.renderDeckPills();
+        this.updateStatsBar();
+        this.setExamCount(20);
+        this.bindKeys();
+        this.initCram();
+        this.switchMode('cram');
+      },
+
+      loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            Object.assign(this.state, JSON.parse(raw));
+          } else {
+            // Migrate v1 theme/bestExam gracefully
+            const v1 = localStorage.getItem('qlmt_hocvet_state_v1');
+            if (v1) {
+              const old = JSON.parse(v1);
+              if (old.theme) this.state.theme = old.theme;
+              if (old.bestExamScore != null) this.state.bestExam = old.bestExamScore;
+            }
+          }
+        } catch (e) {}
+      },
+
+      saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state)); } catch (e) {}
+      },
+
+      getStat(id) {
+        if (!this.state.stats[id]) {
+          this.state.stats[id] = { right: 0, wrong: 0, streak: 0, mastered: false };
+        }
+        return this.state.stats[id];
+      },
+
+      applyTheme() {
+        document.documentElement.classList.toggle('dark', this.state.theme === 'dark');
+      },
+
+      toggleTheme() {
+        this.state.theme = this.state.theme === 'dark' ? 'light' : 'dark';
+        this.applyTheme();
+        this.saveState();
+      },
+
+      toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.replace('opacity-0', 'opacity-100');
+        clearTimeout(this._t);
+        this._t = setTimeout(() => el.classList.replace('opacity-100', 'opacity-0'), 1800);
+      },
+
+      syncUI() {
+        document.getElementById('optShuffleQ').checked = this.state.shuffleQ;
+        document.getElementById('optShuffleOpts').checked = this.state.shuffleOpts;
+        document.getElementById('optWrongOnly').checked = this.state.wrongOnly;
+        document.getElementById('optHideGen').checked = this.state.hideGen;
+        document.getElementById('optAutoTTS').checked = this.state.autoTTS;
+        document.getElementById('optMasteryReq').value = String(this.state.masteryReq || 1);
+      },
+
+      saveToggles() {
+        this.state.shuffleQ = document.getElementById('optShuffleQ').checked;
+        this.state.shuffleOpts = document.getElementById('optShuffleOpts').checked;
+        this.state.wrongOnly = document.getElementById('optWrongOnly').checked;
+        this.state.hideGen = document.getElementById('optHideGen').checked;
+        this.state.autoTTS = document.getElementById('optAutoTTS').checked;
+        this.state.masteryReq = parseInt(document.getElementById('optMasteryReq').value, 10) || 1;
+        this.saveState();
+        this.updateStatsBar();
+        if (this.mode === 'cram') this.initCram();
+        if (this.mode === 'flashcard') this.initFC();
+        this.toast('Đã áp dụng bộ lọc');
+      },
+
+      selectSet(id) {
+        this.state.selectedSet = id;
+        this.saveState();
+        this.renderDeckPills();
+        if (this.mode === 'cram') this.initCram();
+        if (this.mode === 'flashcard') this.initFC();
+        if (this.mode === 'cheatsheet') {
+          document.getElementById('csFilter').value = id;
+          this.renderCS();
+        }
+      },
+
+      renderDeckPills() {
+        const el = document.getElementById('deckPills');
+        el.innerHTML = SETS.map(s => {
+          const active = this.state.selectedSet === s.id;
+          return `<button onclick="app.selectSet('${s.id}')" class="shrink-0 px-3 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 ${
+            active
+              ? 'bg-emerald-500 text-white border-emerald-500 shadow-md shadow-emerald-500/20'
+              : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-emerald-500/50'
+          }">
+            <span>${s.name}</span>
+            ${s.badge ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold ${
+              s.badge === 'Mới' ? 'bg-amber-400 text-slate-900' : 'bg-indigo-500/20 text-indigo-300'
+            }">${s.badge}</span>` : ''}
+          </button>`;
+        }).join('');
+      },
+
+      getPool(setId = this.state.selectedSet, applyWrongFilter = true) {
+        let list = setId === 'all' ? [...QUESTIONS] : QUESTIONS.filter(q => String(q.set) === String(setId));
+        if (this.state.hideGen) list = list.filter(q => !q.generatedDistractors);
+        if (applyWrongFilter && this.state.wrongOnly) {
+          list = list.filter(q => {
+            const st = this.getStat(q.id);
+            return st.wrong > st.right || (st.wrong > 0 && !st.mastered);
+          });
+        }
+        return list;
+      },
+
+      shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      },
+
+      isPinned(text) {
+        const t = (text || '').toLowerCase();
+        return /tất cả|cả ba|cả 3|cả 4|cả a và b|cả b và c|cả a, b|cả hai|không có phương án nào|không có đối tượng nào/.test(t);
+      },
+
+      prepareItem(q) {
+        const entries = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+        let ordered = entries;
+        if (this.state.shuffleOpts) {
+          const pinned = entries.filter(e => this.isPinned(e.text));
+          const movable = entries.filter(e => !this.isPinned(e.text));
+          ordered = [...this.shuffle(movable), ...pinned];
+        }
+        return {
+          ...q,
+          dOpts: ordered.map(e => e.text),
+          dAns: ordered.findIndex(e => e.isCorrect)
+        };
+      },
+
+      renderTags(tags, isRetry = false) {
+        const colorMap = {
+          'Nhiễu tự tạo': 'bg-indigo-500/15 text-indigo-400 border-indigo-500/25',
+          'Trùng Câu 4': 'bg-amber-500/15 text-amber-400 border-amber-500/25',
+          'Trùng kiến thức': 'bg-sky-500/15 text-sky-400 border-sky-500/25',
+          'PDF không tô đáp án (đối chiếu luật)': 'bg-purple-500/15 text-purple-300 border-purple-500/25',
+          'Đề gốc khuyết chữ/D': 'bg-orange-500/15 text-orange-400 border-orange-500/25',
+          'Mới': 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
+        };
+        let html = (tags || []).map(t => `<span class="px-2 py-0.5 rounded-md border text-[10px] font-bold ${colorMap[t] || 'bg-slate-700 text-slate-300 border-slate-600'}">${t}</span>`).join('');
+        if (isRetry) html += `<span class="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[10px] font-bold">Lặp lại câu sai</span>`;
+        return html;
+      },
+
+      updateStatsBar() {
+        const total = QUESTIONS.length;
+        let mastered = 0, wrong = 0;
+        QUESTIONS.forEach(q => {
+          const st = this.getStat(q.id);
+          if (st.mastered) mastered++;
+          if (st.wrong > st.right) wrong++;
+        });
+        document.getElementById('statMastered').textContent = mastered;
+        document.getElementById('statTotal').textContent = total;
+        document.getElementById('statMasteredPct').textContent = `${Math.round((mastered / total) * 100)}%`;
+        document.getElementById('statWrong').textContent = wrong;
+        const acc = this.state.totalAttempts > 0 ? Math.round((this.state.totalRight / this.state.totalAttempts) * 100) + '%' : '—';
+        document.getElementById('statAccuracy').textContent = acc;
+        document.getElementById('statStreak').textContent = this.state.globalStreak;
+        document.getElementById('examBestScore').textContent = this.state.bestExam != null ? `${this.state.bestExam}/100` : '—';
+      },
+
+      switchMode(mode) {
+        this.mode = mode;
+        ['cram', 'exam', 'flashcard', 'cheatsheet'].forEach(v => {
+          document.getElementById(`view-${v}`).classList.toggle('hidden', v !== mode);
+        });
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          const active = btn.dataset.mode === mode;
+          btn.classList.toggle('bg-emerald-500', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('text-slate-600', !active);
+          btn.classList.toggle('dark:text-slate-300', !active);
+        });
+        if (mode !== 'exam') this.stopExamTimer();
+        if (mode === 'cram' && this.cramQ.length === 0) this.initCram();
+        if (mode === 'flashcard') this.initFC();
+        if (mode === 'cheatsheet') {
+          document.getElementById('csFilter').value = this.state.selectedSet;
+          this.renderCS();
+        }
+      },
+
+      // ---------------- TTS ----------------
+      speak(text) {
+        if (!('speechSynthesis' in window)) {
+          this.toast('Trình duyệt không hỗ trợ TTS');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'vi-VN';
+        u.rate = 1.05;
+        window.speechSynthesis.speak(u);
+      },
+
+      speakCram() {
+        const item = this.cramQ[this.cramIdx];
+        if (!item) return;
+        const ans = this.cramAns[this.cramIdx];
+        const text = ans ? `${item.q}. Đáp án đúng là: ${item.dOpts[item.dAns]}` : item.q;
+        this.speak(text);
+      },
+
+      // ---------------- CRAM MODE ----------------
+      initCram() {
+        let pool = this.getPool();
+        if (this.state.shuffleQ) pool = this.shuffle(pool);
+        this.cramQ = pool.map(q => this.prepareItem(q));
+        this.cramIdx = 0;
+        this.cramAns = {};
+        this.cramRetryCount = 0;
+        this.renderCram();
+      },
+
+      renderCram() {
+        const card = document.getElementById('cramCard');
+        const done = document.getElementById('cramDone');
+        if (this.cramQ.length === 0) {
+          card.classList.add('hidden');
+          done.classList.remove('hidden');
+          document.getElementById('cramDoneTitle').textContent = 'Không có câu hỏi khớp bộ lọc';
+          document.getElementById('cramDoneDesc').textContent = 'Hãy tắt "Chỉ ôn câu sai / yếu" hoặc đổi bộ đề khác.';
+          return;
+        }
+        if (this.cramIdx >= this.cramQ.length) {
+          card.classList.add('hidden');
+          done.classList.remove('hidden');
+          document.getElementById('cramDoneTitle').textContent = 'Hoàn thành phiên Học Vẹt!';
+          document.getElementById('cramDoneDesc').textContent = `Bạn đã đi qua ${this.cramQ.length} lượt hỏi.`;
+          return;
+        }
+        card.classList.remove('hidden');
+        done.classList.add('hidden');
+
+        const item = this.cramQ[this.cramIdx];
+        const ans = this.cramAns[this.cramIdx];
+
+        document.getElementById('cramProgress').textContent = `${this.cramIdx + 1} / ${this.cramQ.length}`;
+        document.getElementById('cramRetryBadge').textContent = `Chờ lặp lại: ${this.cramRetryCount}`;
+        document.getElementById('cramBar').style.width = `${Math.round(((this.cramIdx + 1) / this.cramQ.length) * 100)}%`;
+
+        document.getElementById('cramBadges').innerHTML =
+          `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[10px] font-bold">${SET_SHORT[item.set]} • Câu ${item.num}</span>` +
+          this.renderTags(item.tags, item.isRetry);
+
+        document.getElementById('cramQuestion').textContent = item.q;
+        if (this.state.autoTTS && !ans) this.speak(item.q);
+
+        const optsEl = document.getElementById('cramOptions');
+        optsEl.innerHTML = item.dOpts.map((txt, idx) => {
+          let cls = 'w-full text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 text-sm sm:text-base leading-snug ';
+          let badgeCls = 'bg-white dark:bg-slate-950 border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300';
+          if (!ans) {
+            cls += 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-emerald-500/60 hover:bg-emerald-500/5';
+          } else if (idx === item.dAns) {
+            cls += 'bg-emerald-500/15 border-emerald-500 text-emerald-700 dark:text-emerald-200 font-semibold';
+            badgeCls = 'bg-emerald-500 text-white border-emerald-500';
+          } else if (idx === ans.chosen) {
+            cls += 'bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-200';
+            badgeCls = 'bg-rose-500 text-white border-rose-500';
+          } else {
+            cls += 'opacity-50 border-slate-200 dark:border-slate-800';
+          }
+          return `<button ${ans ? 'disabled' : ''} onclick="app.answerCram(${idx})" class="${cls}">
+            <span class="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold border ${badgeCls}">${LETTERS[idx]}</span>
+            <span class="flex-1 pt-0.5">${txt}</span>
+          </button>`;
+        }).join('');
+
+        const expBox = document.getElementById('cramExplainBox');
+        if (ans && item.explain) {
+          document.getElementById('cramExplainText').textContent = item.explain;
+          expBox.classList.remove('hidden');
+        } else {
+          expBox.classList.add('hidden');
+        }
+
+        document.getElementById('cramPrevBtn').disabled = this.cramIdx === 0;
+      },
+
+      answerCram(idx) {
+        if (this.cramAns[this.cramIdx]) return;
+        const item = this.cramQ[this.cramIdx];
+        const ok = idx === item.dAns;
+        const st = this.getStat(item.id);
+        this.cramAns[this.cramIdx] = { chosen: idx, ok };
+        this.state.totalAttempts++;
+
+        if (ok) {
+          this.state.totalRight++;
+          this.state.globalStreak++;
+          st.right++;
+          st.streak++;
+          if (st.streak >= (this.state.masteryReq || 1)) st.mastered = true;
+          if (item.isRetry && this.cramRetryCount > 0) this.cramRetryCount--;
+        } else {
+          this.state.globalStreak = 0;
+          st.wrong++;
+          st.streak = 0;
+          st.mastered = false;
+          // Push back 2–3 questions randomly
+          const offset = 2 + Math.floor(Math.random() * 2);
+          const pos = Math.min(this.cramQ.length, this.cramIdx + 1 + offset);
+          const raw = QUESTIONS.find(q => q.id === item.id);
+          this.cramQ.splice(pos, 0, { ...this.prepareItem(raw), isRetry: true });
+          this.cramRetryCount++;
+          this.toast(`Sai rồi! Sẽ lặp lại sau ${offset} câu`);
+        }
+        this.saveState();
+        this.updateStatsBar();
+        this.renderCram();
+        if (this.state.autoTTS) {
+          this.speak(`Đáp án đúng là: ${item.dOpts[item.dAns]}`);
+        }
+      },
+
+      cramNext() { if (this.cramIdx < this.cramQ.length) { this.cramIdx++; this.renderCram(); } },
+      cramPrev() { if (this.cramIdx > 0) { this.cramIdx--; this.renderCram(); } },
+      skipCram() { this.cramNext(); },
+
+      // ---------------- EXAM MODE ----------------
+      setExamCount(n) {
+        this.examCount = n;
+        document.querySelectorAll('.ec-btn').forEach(b => {
+          const on = parseInt(b.dataset.ec, 10) === n;
+          b.className = `ec-btn py-2 rounded-xl border text-xs font-bold ${on ? 'bg-emerald-500 text-white border-emerald-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700'}`;
+        });
+        const poolLen = this.getPool(this.state.selectedSet, false).length;
+        document.getElementById('examMinutesInput').value = Math.min(poolLen, n);
+      },
+
+      startExam() {
+        let pool = this.shuffle(this.getPool(this.state.selectedSet, false));
+        if (this.examCount < pool.length) pool = pool.slice(0, this.examCount);
+        this.examList = pool.map(q => this.prepareItem(q));
+        this.examIdx = 0;
+        this.examAns = {};
+        const mins = Math.max(1, parseInt(document.getElementById('examMinutesInput').value, 10) || this.examList.length);
+        this.examRemain = mins * 60;
+
+        document.getElementById('examSetup').classList.add('hidden');
+        document.getElementById('examResult').classList.add('hidden');
+        document.getElementById('examActive').classList.remove('hidden');
+        document.getElementById('examTot').textContent = this.examList.length;
+
+        this.stopExamTimer();
+        this.tickExamTimer();
+        this.examTimer = setInterval(() => {
+          this.examRemain--;
+          if (this.examRemain <= 0) {
+            this.examRemain = 0;
+            this.tickExamTimer();
+            this.submitExam();
+            return;
+          }
+          this.tickExamTimer();
+        }, 1000);
+
+        this.renderExam();
+      },
+
+      stopExamTimer() { if (this.examTimer) { clearInterval(this.examTimer); this.examTimer = null; } },
+
+      tickExamTimer() {
+        const m = String(Math.floor(this.examRemain / 60)).padStart(2, '0');
+        const s = String(this.examRemain % 60).padStart(2, '0');
+        document.getElementById('examTimer').textContent = `${m}:${s}`;
+      },
+
+      renderExam() {
+        const item = this.examList[this.examIdx];
+        const chosen = this.examAns[this.examIdx];
+        document.getElementById('examCur').textContent = this.examIdx + 1;
+        document.getElementById('examQ').textContent = item.q;
+        document.getElementById('examOpts').innerHTML = item.dOpts.map((txt, idx) => {
+          const sel = chosen === idx;
+          return `<button onclick="app.pickExam(${idx})" class="w-full text-left p-3.5 rounded-xl border flex items-start gap-3 text-sm sm:text-base ${
+            sel ? 'bg-cyan-500/15 border-cyan-500 text-cyan-700 dark:text-cyan-200 font-semibold' : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700'
+          }">
+            <span class="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold border ${sel ? 'bg-cyan-500 text-white border-cyan-500' : 'border-slate-400'}">${LETTERS[idx]}</span>
+            <span class="flex-1 pt-0.5">${txt}</span>
+          </button>`;
+        }).join('');
+
+        document.getElementById('examGrid').innerHTML = this.examList.map((_, i) => {
+          const has = this.examAns[i] !== undefined;
+          const cur = i === this.examIdx;
+          return `<button onclick="app.examIdx=${i};app.renderExam()" class="h-9 rounded-lg text-xs font-bold border ${
+            cur ? 'ring-2 ring-emerald-400 border-emerald-500 bg-emerald-500/20 text-emerald-400' : has ? 'bg-cyan-500 text-white border-cyan-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'
+          }">${i + 1}</button>`;
+        }).join('');
+
+        document.getElementById('examAnsCount').textContent = `${Object.keys(this.examAns).length}/${this.examList.length}`;
+        document.getElementById('examPrevBtn').disabled = this.examIdx === 0;
+        document.getElementById('examNextBtn').disabled = this.examIdx === this.examList.length - 1;
+      },
+
+      pickExam(idx) { this.examAns[this.examIdx] = idx; this.renderExam(); },
+      examNext() { if (this.examIdx < this.examList.length - 1) { this.examIdx++; this.renderExam(); } },
+      examPrev() { if (this.examIdx > 0) { this.examIdx--; this.renderExam(); } },
+
+      openSubmitModal() {
+        const left = this.examList.length - Object.keys(this.examAns).length;
+        document.getElementById('submitModalText').textContent = left > 0 ? `Còn ${left} câu chưa chọn. Bạn muốn nộp bài ngay?` : 'Bạn đã chọn đủ tất cả câu hỏi. Nộp bài để xem điểm!';
+        document.getElementById('submitModal').classList.remove('hidden');
+      },
+
+      submitExam() {
+        document.getElementById('submitModal').classList.add('hidden');
+        this.stopExamTimer();
+        let right = 0;
+        const missed = [];
+        this.examList.forEach((item, i) => {
+          const st = this.getStat(item.id);
+          if (this.examAns[i] === item.dAns) {
+            right++;
+            st.right++;
+            st.mastered = true;
+          } else {
+            st.wrong++;
+            st.mastered = false;
+            missed.push({ item, chosen: this.examAns[i] });
+          }
+        });
+        const score = Math.round((right / this.examList.length) * 100);
+        if (this.state.bestExam == null || score > this.state.bestExam) this.state.bestExam = score;
+        this.saveState();
+        this.updateStatsBar();
+
+        document.getElementById('examActive').classList.add('hidden');
+        document.getElementById('examResult').classList.remove('hidden');
+        document.getElementById('examScore').textContent = `${score} / 100`;
+        document.getElementById('examSummary').textContent = `Đúng ${right}/${this.examList.length} câu • Sai/bỏ trống ${missed.length} câu`;
+        document.getElementById('btnDrillExamWrong').classList.toggle('hidden', missed.length === 0);
+        this._lastExamMissed = missed.map(m => m.item.id);
+
+        document.getElementById('examReview').innerHTML = missed.map(m => `
+          <div class="bg-white dark:bg-slate-900 border border-rose-500/30 rounded-2xl p-4 space-y-1.5">
+            <p class="text-[11px] font-bold text-rose-400">${SET_SHORT[m.item.set]} • Câu ${m.item.num} ${m.chosen != null ? `(Bạn chọn ${LETTERS[m.chosen]})` : '(Bỏ trống)'}</p>
+            <p class="font-bold text-sm">${m.item.q}</p>
+            <p class="text-sm font-bold text-emerald-500">✓ ${LETTERS[m.item.dAns]}. ${m.item.dOpts[m.item.dAns]}</p>
+            ${m.item.explain ? `<p class="text-xs text-slate-400">${m.item.explain}</p>` : ''}
+          </div>
+        `).join('');
+      },
+
+      drillExamWrong() {
+        if (!this._lastExamMissed || !this._lastExamMissed.length) return;
+        this.cramQ = QUESTIONS.filter(q => this._lastExamMissed.includes(q.id)).map(q => this.prepareItem(q));
+        this.cramIdx = 0;
+        this.cramAns = {};
+        this.cramRetryCount = 0;
+        this.switchMode('cram');
+        this.renderCram();
+      },
+
+      resetExam() {
+        document.getElementById('examResult').classList.add('hidden');
+        document.getElementById('examSetup').classList.remove('hidden');
+      },
+
+      // ---------------- FLASHCARD 3D ----------------
+      initFC() {
+        let pool = this.getPool();
+        if (this.state.shuffleQ) pool = this.shuffle(pool);
+        this.fcList = pool;
+        this.fcIdx = 0;
+        this.fcFlipped = false;
+        this.renderFlashcard();
+      },
+
+      renderFlashcard() {
+        const inner = document.getElementById('fcInner');
+        this.fcFlipped = false;
+        inner.classList.remove('rotate-y-180');
+
+        if (this.fcList.length === 0) {
+          document.getElementById('fcPos').textContent = 'Hoàn thành';
+          document.getElementById('fcQ').textContent = '🎉 Đã học xong tất cả thẻ!';
+          document.getElementById('fcAns').textContent = 'Tuyệt vời!';
+          document.getElementById('fcExp').textContent = '';
+          return;
+        }
+        const item = this.fcList[this.fcIdx];
+        document.getElementById('fcPos').textContent = `${this.fcIdx + 1} / ${this.fcList.length}`;
+        document.getElementById('fcBadges').innerHTML = `<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-bold">${SET_SHORT[item.set]} • C${item.num}</span>` + this.renderTags(item.tags);
+        document.getElementById('fcQ').textContent = item.q;
+
+        const preview = document.getElementById('fcOptsPreview');
+        if (document.getElementById('fcPreviewOpts').checked) {
+          preview.innerHTML = item.options.map((o, i) => `<li><b>${LETTERS[i]}.</b> ${o}</li>`).join('');
+          preview.classList.remove('hidden');
+        } else {
+          preview.classList.add('hidden');
+        }
+
+        document.getElementById('fcAns').textContent = `${LETTERS[item.answer]}. ${item.options[item.answer]}`;
+        document.getElementById('fcExp').textContent = item.explain || '';
+        document.getElementById('fcBackTags').textContent = SET_SHORT[item.set];
+      },
+
+      flipFC() {
+        if (!this.fcList.length) return;
+        this.fcFlipped = !this.fcFlipped;
+        document.getElementById('fcInner').classList.toggle('rotate-y-180', this.fcFlipped);
+      },
+
+      rateFC(known) {
+        if (!this.fcList.length) return;
+        const item = this.fcList[this.fcIdx];
+        const st = this.getStat(item.id);
+        if (known) {
+          st.right++;
+          st.mastered = true;
+          this.fcIdx++;
+        } else {
+          st.wrong++;
+          st.mastered = false;
+          this.fcList.splice(Math.min(this.fcList.length, this.fcIdx + 3), 0, item);
+          this.fcIdx++;
+          this.toast('Đã đẩy thẻ lại để ôn tiếp');
+        }
+        if (this.fcIdx >= this.fcList.length) this.fcList = [];
+        this.saveState();
+        this.updateStatsBar();
+        this.renderFlashcard();
+      },
+
+      // ---------------- CHEAT SHEET ----------------
+      toggleMaskCS() {
+        this.csMask = !this.csMask;
+        this.csRevealed.clear();
+        document.getElementById('btnMaskCS').textContent = this.csMask ? 'Hiện tất cả đáp án' : 'Che đáp án';
+        this.renderCS();
+      },
+
+      renderCS() {
+        const kw = (document.getElementById('csSearch').value || '').trim().toLowerCase();
+        const filter = document.getElementById('csFilter').value;
+        const quizEl = document.getElementById('csQuizList');
+        const openPanel = document.getElementById('csOpenPanel');
+
+        if (filter === 'open') {
+          quizEl.innerHTML = '';
+          document.getElementById('csCount').textContent = '15 câu mở chưa kèm đáp án';
+        } else {
+          let list = this.getPool(filter, false);
+          if (kw) {
+            list = list.filter(q => q.q.toLowerCase().includes(kw) || q.options[q.answer].toLowerCase().includes(kw) || (q.explain && q.explain.toLowerCase().includes(kw)));
+          }
+          document.getElementById('csCount').textContent = `Hiển thị ${list.length} câu trắc nghiệm`;
+          quizEl.innerHTML = list.map(q => {
+            const hide = this.csMask && !this.csRevealed.has(q.id);
+            return `<div onclick="${hide ? `app.csRevealed.add('${q.id}');app.renderCS()` : ''}" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-1.5 ${hide ? 'cursor-pointer hover:border-cyan-500/50' : ''}">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-500">${SET_SHORT[q.set]} • Câu ${q.num}</span>
+                ${this.renderTags(q.tags)}
+              </div>
+              <p class="font-bold text-sm sm:text-base">${q.q}</p>
+              ${hide
+                ? `<span class="inline-block px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-500 text-xs font-bold border border-dashed border-cyan-500/40">Bấm để hiện đáp án</span>`
+                : `<p class="text-sm font-bold text-emerald-500">✓ ${LETTERS[q.answer]}. ${q.options[q.answer]}</p>${q.explain ? `<p class="text-xs text-slate-500 dark:text-slate-400">${q.explain}</p>` : ''}`}
+            </div>`;
+          }).join('');
+        }
+
+        const openFiltered = kw ? OPEN_PROMPTS.filter(o => o.text.toLowerCase().includes(kw) || o.hint.toLowerCase().includes(kw)) : OPEN_PROMPTS;
+        openPanel.classList.toggle('hidden', filter !== 'all' && filter !== 'open' && !kw);
+        document.getElementById('csOpenList').innerHTML = openFiltered.map(o => `
+          <div class="bg-white/80 dark:bg-slate-900/90 border border-amber-500/20 rounded-xl p-3 space-y-1">
+            <span class="text-[10px] font-extrabold text-amber-500 uppercase">${o.num}</span>
+            <p class="text-sm font-semibold">${o.text}</p>
+            ${o.hint ? `<p class="text-xs text-cyan-500">${o.hint}</p>` : ''}
+          </div>
+        `).join('');
+      },
+
+      // ---------------- RESET & SHORTCUTS ----------------
+      openResetModal() { document.getElementById('resetModal').classList.remove('hidden'); },
+      confirmReset() {
+        this.state.stats = {};
+        this.state.bestExam = null;
+        this.state.totalRight = 0;
+        this.state.totalAttempts = 0;
+        this.state.globalStreak = 0;
+        this.saveState();
+        document.getElementById('resetModal').classList.add('hidden');
+        this.updateStatsBar();
+        this.initCram();
+        this.toast('Đã reset toàn bộ tiến độ!');
+      },
+      toggleShortcutsModal() { document.getElementById('shortcutsModal').classList.toggle('hidden'); },
+
+      bindKeys() {
+        document.addEventListener('keydown', e => {
+          if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+          const k = e.key.toLowerCase();
+          const mapIdx = { '1':0,'2':1,'3':2,'4':3,'5':4,'a':0,'b':1,'c':2,'d':3,'e':4 };
+
+          if (this.mode === 'cram') {
+            if (k in mapIdx) {
+              const item = this.cramQ[this.cramIdx];
+              if (item && mapIdx[k] < item.dOpts.length) this.answerCram(mapIdx[k]);
+            } else if (k === 'enter' || k === ' ' || k === 'arrowright') { e.preventDefault(); this.cramNext(); }
+            else if (k === 'arrowleft') this.cramPrev();
+            else if (k === 's') this.skipCram();
+            else if (k === 'r') this.speakCram();
+          } else if (this.mode === 'flashcard') {
+            if (k === ' ' || k === 'enter') { e.preventDefault(); this.flipFC(); }
+            else if (k === 'arrowright') this.rateFC(true);
+            else if (k === 'arrowleft') this.rateFC(false);
+            else if (k === 'r' && this.fcList.length) this.speak(this.fcList[this.fcIdx].q);
+          } else if (this.mode === 'exam' && !document.getElementById('examActive').classList.contains('hidden')) {
+            if (k in mapIdx && mapIdx[k] < this.examList[this.examIdx].dOpts.length) this.pickExam(mapIdx[k]);
+            else if (k === 'arrowright') this.examNext();
+            else if (k === 'arrowleft') this.examPrev();
+          }
+        });
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => app.init());
+  </script>
+</body>
+</html>
